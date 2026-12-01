@@ -31,6 +31,7 @@ After a standard update, this list normally includes the containers from the thr
 | `ros2-core/duckiedrone` | Altitude functionality | Separate stack; not selected by the standard update |
 | `duckiedrone/extra_sensors` | The front, left, right and top ToF sensors | On request only |
 | `duckiedrone/extra_tools` | Tools for inspecting the Duckiedrone | On request only |
+| `duckiedrone/optical_flow` | Optical flow and the hover controller used by AUTO HOVER | Installed, not started, by the standard update; started and stopped from the Dashboard |
 | `ros1/duckiedrone` | Legacy ROS 1 interface, rosbridge, and command multiplexer | Legacy; not selected by the current updater |
 | `core/duckiedrone` | Legacy PID, state-estimation, and visual-odometry services | Legacy; not selected by the current updater |
 
@@ -78,6 +79,10 @@ duckiedrone/extra_sensors (on request only)
 
 duckiedrone/extra_tools (on request only)
   ros2-foxglove-bridge
+
+duckiedrone/optical_flow (installed by the standard update, started from the Dashboard)
+  optical-flow
+  pid-controller
 
 ros1/duckiedrone (legacy)
   ros-interface
@@ -187,6 +192,30 @@ To stop them:
 
 ```bash
 dts stack down -H ROBOT_NAME duckiedrone/extra_sensors
+```
+
+(duckiedrone-optional-optical-flow)=
+## Optical flow and hover controller
+
+These containers fly the Duckiedrone in **AUTO HOVER**, as described in [](dd24-flying-auto-hover). The standard update installs them without starting them, so they use no CPU until they are needed.
+
+| Container | Role |
+| :--- | :--- |
+| `optical-flow` | Measures the speed of the Duckiedrone over the floor from the camera image |
+| `pid-controller` | The hover controller: holds the height and zero speed over the floor, and flies PX4 in `OFFBOARD` mode |
+
+The **Flight Mode** bar of the Dashboard starts both containers when **AUTO HOVER** is selected, and stops them when **MANUAL FLIGHT** is selected. They use Docker's `unless-stopped` restart policy, so containers left running restart after a reboot.
+
+To start them by hand instead of from the Dashboard:
+
+```bash
+dts stack up -H ROBOT_NAME -d duckiedrone/optical_flow
+```
+
+To remove them:
+
+```bash
+dts stack down -H ROBOT_NAME duckiedrone/optical_flow
 ```
 
 (duckiedrone-optional-tools)=
