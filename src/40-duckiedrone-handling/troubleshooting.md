@@ -277,6 +277,12 @@ If the widget reads `ARMED` but the motors are silent:
 ```
 
 ```{trouble}
+The Duckiedrone does not take off, drifts, or lands on its own in **AUTO HOVER**.
+---
+Read the **DRONE SAYS** section of the **Auto Hover** widget, and see the troubleshooting section of [](dd24-flying-auto-hover).
+```
+
+```{trouble}
 The Duckiedrone does not get off the ground.
 ---
 1. Check **Thrust Cap %** in the **Remote Control** widget. It starts deliberately low, so the Duckiedrone cannot take off until it is raised. See [](dd24-dashboard-throttle-ramp).

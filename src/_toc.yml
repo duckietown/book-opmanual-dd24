@@ -53,6 +53,9 @@ parts:
           - file: 40-duckiedrone-handling/preparing-the-software-stack
           - file: 40-duckiedrone-handling/dashboard-overview
           - file: 40-duckiedrone-handling/flying-the-duckiedrone
+            sections:
+            - file: 40-duckiedrone-handling/flying-manual-flight
+            - file: 40-duckiedrone-handling/flying-auto-hover
           - file: 40-duckiedrone-handling/network-management
           - file: 40-duckiedrone-handling/troubleshooting
 

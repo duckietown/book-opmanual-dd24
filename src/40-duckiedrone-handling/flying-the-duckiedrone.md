@@ -1,6 +1,6 @@
 ```{seo}
-:description: Fly the Duckiedrone DD24-B from the Dashboard in STABILIZED mode with the keyboard, with pointers to OFFBOARD flight in the PID learning experience.
-:keywords: Duckiedrone, DD24, fly duckiedrone, Dashboard, arming, PX4 flight modes, STABILIZED, manual flight, OFFBOARD, keyboard control
+:description: Checks before every Duckiedrone DD24-B flight, the arm and disarm test from the Dashboard, and how to choose between manual flight and auto hover.
+:keywords: Duckiedrone, DD24, fly duckiedrone, Dashboard, preflight checks, arming, flight mode, manual flight, auto hover, OFFBOARD
 ```
 
 (dd24-flying)=
@@ -21,7 +21,7 @@
 
 - A flat, matte, non-reflective takeoff surface
 ---
-- A Duckiedrone airborne
+- A Duckiedrone ready to fly, in manual flight or in auto hover
 
 - A delighted duckie captain
 ```
@@ -91,10 +91,14 @@ With the battery unplugged:
 
 Plug the battery into the Duckiedrone and wait until the Dashboard loads at `http://ROBOT_NAME.local/`. Sign in as described in [](dd24-dashboard-sign-in). Without signing in, the Duckiedrone ignores every command from the Dashboard.
 
+Every flight session starts in **MANUAL FLIGHT**. If the **Flight Mode** bar at the top of **Mission Control** shows **AUTO HOVER** selected, click **MANUAL FLIGHT**.
+
 ```{testexpect}
 Open the Dashboard on the **Mission Control** tab. Pass a hand under the Duckiedrone, then tilt and turn it.
 ---
 - The top bar reads **Bridge connected**.
+
+- The **Flight Mode** bar shows **MANUAL FLIGHT** selected.
 
 - In **Heartbeats Monitor**, the `JOYSTICK` tile reads `OK`.
 
@@ -124,7 +128,7 @@ There are two ways to stop the motors, and they do not behave the same:
 On the ground, disarm with <kbd>Space</kbd>. In the air, be ready to click **KILL** at any moment.
 ```
 
-In `STABILIZED` mode, PX4 keeps the Duckiedrone level but does not hold its height. The throttle is fully manual for the whole flight. See [](dd24-dashboard-overview) for the keys used below.
+This test is done in **MANUAL FLIGHT**, in `STABILIZED` mode, whichever flight mode comes next. See [](dd24-dashboard-overview) for the keys used below.
 
 1. Place the Duckiedrone on the takeoff surface, camera forward.
 
@@ -141,7 +145,7 @@ In `STABILIZED` mode, PX4 keeps the Duckiedrone level but does not hold its heig
 
 6. Arm once more and click **KILL**. The motors stop and the **ARM / DISARM** button returns to `DISARMED`. After **KILL**, the Duckiedrone is disarmed and can be armed again as usual.
 
-### Checkpoint 1 ✅
+### Checkpoint ✅
 
 Do not take off until this checkpoint passes:
 
@@ -165,48 +169,33 @@ Keep the Mission Control page visible while the Duckiedrone is in the air. If an
 
 - **Motors PWM**: all four lines stay near their maximum while the Duckiedrone does not respond as expected.
 
-- The Duckiedrone descends on its own. The battery is critically low and PX4 is landing the Duckiedrone. Let it land, disarm, and charge the battery.
+- In **MANUAL FLIGHT**, the Duckiedrone descends on its own. The battery is critically low and PX4 is landing the Duckiedrone. Let it land, disarm, and charge the battery.
 
-- **Heartbeats Monitor**: the `JOYSTICK` tile reads `STALE`, which means the **Remote Control** widget is no longer publishing.
+- **Heartbeats Monitor**, in **MANUAL FLIGHT**: the `JOYSTICK` tile reads `STALE`, which means the **Remote Control** widget is no longer publishing.
 
-## First flight in STABILIZED
+- **Auto Hover**, in **AUTO HOVER**: the widget reads `Optical flow stopped: press LAND.`, or the Duckiedrone lands on its own, for one of the reasons in [](dd24-flying-auto-hover-safety).
 
-1. Arm the Duckiedrone again.
+(dd24-flying-choose-mode)=
+## Choosing a flight mode
 
-2. Take off:
-    - **First flight of this Duckiedrone, or from a new browser**: **Thrust Cap %** starts deliberately low, so the Duckiedrone cannot take off yet. Raise **Thrust Cap %** a little at a time, and after each change hold <kbd>↑</kbd> in short bursts until the Duckiedrone just leaves the ground. PX4 disarms a Duckiedrone that has not taken off about 10 seconds after arming, so expect to arm again between attempts. Read the percentage printed under the throttle gauge at liftoff, enter it into **Hover %**, then set **Thrust Cap %** slightly above it. See [](dd24-dashboard-throttle-ramp) for what both fields do.
+The **Flight Mode** bar at the top of **Mission Control** selects who flies the Duckiedrone:
 
-    - **Hover and Thrust Cap already set**: hold <kbd>↑</kbd> in short bursts to raise the throttle slowly until the Duckiedrone lifts off.
+| | **MANUAL FLIGHT** | **AUTO HOVER** |
+| --- | --- | --- |
+| Who flies | The pilot, with the keyboard | The hover controller on the Duckiedrone |
+| PX4 flight mode | `STABILIZED` | `OFFBOARD` |
+| Height | Held by the pilot with the throttle | Held by the controller, `0.6 m` after takeoff |
+| Position | Not held: the Duckiedrone drifts | Held over the floor with optical flow |
+| Controls | **Remote Control** widget | **Auto Hover** widget: **TAKE OFF**, **LAND**, and nudges |
+| Needs | A configured Duckiedrone | An up-to-date Duckiedrone and a textured floor |
 
-3. Steer with <kbd>W</kbd>/<kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd> and turn with <kbd>←</kbd>/<kbd>→</kbd>. Keep adjusting the height with <kbd>↑</kbd>/<kbd>↓</kbd>.
+Fly in **MANUAL FLIGHT** first, to check that the Duckiedrone flies well by hand: [](dd24-flying-manual). Then try **AUTO HOVER**: [](dd24-flying-auto-hover).
 
-4. To land, bring the Duckiedrone down gently: hold <kbd>↓</kbd> in short bursts so it descends slowly, and disarm with the **ARM / DISARM** button or <kbd>Space</kbd> once it touches down. If the Dashboard shows **Disarming failed**, the Duckiedrone is not yet on the ground: keep lowering the throttle and disarm again.
+The switch between the two is locked while the Duckiedrone is armed. Land and disarm to switch.
 
-```{danger}
-Keep hands away from the propellers while the Duckiedrone is armed. Always disarm before approaching it.
-```
+## OFFBOARD in the learning experiences
 
-### Checkpoint 2 ✅
-
-After landing, before approaching the Duckiedrone:
-
-```{testexpect}
-Read the **Arm / Disarm** and **Motors PWM** widgets.
----
-- **Arm / Disarm** reads `DISARMED`.
-
-- **Motors PWM** shows all four motors at `0`.
-```
-
-Unplug the battery before handling the Duckiedrone.
-
-**Congratulations on the first Duckiedrone flight.**
-
-## Flying in OFFBOARD
-
-In `OFFBOARD` mode, an external controller flies the Duckiedrone by publishing setpoints, and the **Remote Control** widget is ignored. The Duckiedrone switches to `OFFBOARD` automatically once the setpoint stream is running.
-
-`OFFBOARD` is used by the [PID altitude control learning experience](lx-dd-pid-altitude-control). Follow that learning experience to set up the controller and fly in `OFFBOARD`. Complete a flight in `STABILIZED` and pass both checkpoints above first.
+Some learning experiences, such as the [PID altitude control learning experience](lx-dd-pid-altitude-control), run their own controller in `OFFBOARD` mode. They are started from the learning experience, not from the **Flight Mode** bar, which stays on **MANUAL FLIGHT**. Follow the learning experience to set up the controller and fly. Complete a flight in **MANUAL FLIGHT** first.
 
 ## Troubleshooting
 
@@ -256,18 +245,6 @@ The Dashboard is not receiving ROS 2 data. Reload the Dashboard page, then check
 The Duckiedrone flips or tilts hard as soon as it leaves the ground.
 ---
 Disarm immediately. A propeller is on the wrong motor, or a motor is in the wrong position or spins the wrong way. Repeat the propeller checks in the hardware checks above, then see [](dd24-troubleshooting-flight).
-```
-
-```{trouble}
-The Duckiedrone does not lift off, even with the throttle at the Thrust Cap.
----
-**Thrust Cap %** starts deliberately low. Raise it a little at a time as described in the first flight steps. If the Duckiedrone still does not lift off, see [](dd24-troubleshooting-flight).
-```
-
-```{trouble}
-The Duckiedrone climbs too fast.
----
-**Thrust Cap %** is too far above **Hover %**. Land, lower **Thrust Cap %** until it is only slightly above **Hover %**, and raise the throttle in short bursts. See [](dd24-dashboard-throttle-ramp).
 ```
 
 ```{trouble}
