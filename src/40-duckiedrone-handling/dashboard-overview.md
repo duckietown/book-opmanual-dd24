@@ -1,15 +1,11 @@
 ```{seo}
-:description: Overview of the Duckiedrone Dashboard, covering its tabs, signing in, the Overview tab, and each Mission Control widget used to monitor and fly the Duckiedrone DD24-B.
+:description: Overview of the Duckiedrone Dashboard, covering its tabs, the Overview tab, and each Mission Control widget used to monitor and fly the Duckiedrone DD24-B.
 :keywords: Duckiedrone, DD24, Dashboard, Mission Control, Overview, sign in, widgets, arming, flight mode, manual flight, auto hover, keyboard control
 ```
 
 ```{needget}
-- A Duckiedrone with the Dashboard reachable: [](dd24-environment-setup)
-
-- A Duckietown account
+- A Duckiedrone with the Dashboard reachable and signed in: [](dd24-environment-setup)
 ---
-- A signed-in Dashboard, ready to control the Duckiedrone
-
 - Knowledge of the Overview tab and of every Mission Control widget
 ```
 
@@ -36,30 +32,6 @@ The tabs of the Dashboard.
 | **File Manager** | The files stored on the Duckiedrone. |
 | **Portainer** | The containers running on the Duckiedrone, as described in [](dd24-troubleshooting-containers). |
 | **Robot Settings** | Robot settings such as the hostname, data-sharing permissions, and robot type. |
-
-(dd24-dashboard-sign-in)=
-## Sign in
-
-Without signing in, the Dashboard is read-only. The widgets show live data, but the Duckiedrone ignores every command sent from the Dashboard: the **Flight Mode** bar, arming, flight modes, **KILL**, the **Remote Control** and **Auto Hover** widgets, and the **GYRO** and **LEVEL** calibrations.
-
-Sign in before flying:
-
-1. Click **Sign in** at the top right of the Dashboard.
-
-2. Click **Sign in with Duckietown**.
-
-3. Paste the personal Duckietown token and click **Login**. The **Get your token** link opens [hub.duckietown.com/profile](https://hub.duckietown.com/profile/), where the token is shown.
-
-    ```{figure} ../_images/dashboard/dashboard-sign-in.png
-    :name: fig-dashboard-sign-in
-    :align: center
-    :width: 70%
-    :alt: Sign in with Duckietown window with the Your Token field, the Get your token link, and the Close and Login buttons
-
-    The **Sign in with Duckietown** window.
-    ```
-
-4. The Dashboard opens the profile page, and the user name replaces **Sign in** at the top right. Click the name of the Duckiedrone at the top left to go back to the tabs.
 
 (dd24-dashboard-info)=
 ## Overview
@@ -134,18 +106,7 @@ The **Flight Mode** bar at the top of **Mission Control** selects who flies the 
 
 - **AUTO HOVER**: the hover controller on the Duckiedrone holds the height and the position, using optical flow, with PX4 in `OFFBOARD` mode. The pilot sends requests through the **Auto Hover** widget. See [](dd24-flying-auto-hover).
 
-Clicking **AUTO HOVER** starts the `optical-flow` and `pid-controller` containers, and clicking **MANUAL FLIGHT** stops them. Both buttons are locked while the Duckiedrone is armed. The small text under each button gives its state:
-
-| Text | Meaning |
-| --- | --- |
-| `starting...` | The containers are starting, with the seconds elapsed. |
-| `● ready` | **AUTO HOVER** is ready to arm. |
-| `● armed` | The Duckiedrone is armed in **AUTO HOVER**. |
-| `optical flow stopped` | The controller runs, but optical flow stopped. Land. |
-| `stopping...` | The containers are stopping. |
-| `land and disarm to switch` | The Duckiedrone is armed, so the switch is locked. |
-| `waiting for the drone` | No fresh state from the flight controller yet, so the switch is locked. |
-| `not installed` | The Duckiedrone needs an update: see [](dd24-environment-setup). The bar also prints a `dts stack up` command, which installs the same containers as the update. |
+Clicking **AUTO HOVER** starts the `optical-flow` and `pid-controller` containers, and clicking **MANUAL FLIGHT** stops them. Both buttons are locked while the Duckiedrone is armed. The small text under each button gives its state, as listed in [](dd24-flying-auto-hover-messages).
 
 (dd24-dashboard-arm-disarm)=
 ### Arm / Disarm
@@ -278,12 +239,12 @@ The **Auto Hover** widget while the Duckiedrone hovers.
 
 The **Auto Hover** widget replaces the **Remote Control** widget in **AUTO HOVER**. It sends requests to the hover controller, and has four sections, from left to right:
 
-| Section | Buttons | What they do |
-| --- | --- | --- |
-| **FLIGHT** | **TAKE OFF**, **LAND** | **TAKE OFF** climbs to the hover height, `0.6 m`, and holds it. **LAND** descends and brings the motors down to idle on the floor. **LAND** stays available while the controller runs, also when optical flow stopped. |
-| **MOVE** | **FORWARD**, **BACK**, **LEFT**, **RIGHT** | One press moves the Duckiedrone about `15 cm`, relative to its nose, then it holds its new spot. |
-| **HEIGHT** | **UP**, **DOWN** | One press moves the hover height by `10 cm`, between `0.4 m` and `0.7 m`. |
-| **DRONE SAYS** | None | The answer of the hover controller to the last request, in plain words, and a hint on what to do next. |
+| Section | What it does |
+| --- | --- |
+| **FLIGHT** | **TAKE OFF** climbs to the hover height, `0.6 m`, and holds it. **LAND** descends and brings the motors down to idle on the floor. **LAND** stays available while the controller runs, also when optical flow stopped. |
+| **MOVE** | One press of **FORWARD**, **BACK**, **LEFT**, or **RIGHT** moves the Duckiedrone about `15 cm`, relative to its nose, then it holds its new spot. |
+| **HEIGHT** | One press of **UP** or **DOWN** moves the hover height by `10 cm`, between `0.4 m` and `0.7 m`. |
+| **DRONE SAYS** | The answer of the hover controller to the last request, in plain words, and a hint on what to do next. |
 
 The arrows work only while the Duckiedrone hovers, and one at a time. A pressed arrow stays filled while the Duckiedrone moves. An arrow drawn with stripes and a dashed border is unavailable. Arming and disarming stay on the **Arm / Disarm** widget.
 

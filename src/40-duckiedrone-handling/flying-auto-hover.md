@@ -161,7 +161,24 @@ The hover controller does not land on a low battery. Watch the **Battery** widge
 ```
 
 (dd24-flying-auto-hover-messages)=
-## Messages from the Duckiedrone
+## Status and messages
+
+### Flight Mode bar
+
+The small text under each button of the **Flight Mode** bar gives its state:
+
+| Text | Meaning |
+| --- | --- |
+| `starting...` | The containers are starting, with the seconds elapsed. |
+| `● ready` | **AUTO HOVER** is ready to arm. |
+| `● armed` | The Duckiedrone is armed in **AUTO HOVER**. |
+| `optical flow stopped` | The controller runs, but optical flow stopped. Land. |
+| `stopping...` | The containers are stopping. |
+| `land and disarm to switch` | The Duckiedrone is armed, so the switch is locked. |
+| `waiting for the drone` | No fresh state from the flight controller yet, so the switch is locked. |
+| `not installed` | The Duckiedrone needs an update: see [](dd24-environment-setup). The bar also prints a `dts stack up` command, which installs the same containers as the update. |
+
+### DRONE SAYS
 
 **DRONE SAYS** shows the answer of the hover controller to the last request, in plain words. The messages that need an action are:
 

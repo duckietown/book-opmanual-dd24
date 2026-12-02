@@ -15,9 +15,13 @@ Flying the Duckiedrone requires up-to-date software on both the base station and
 
 - The Duckietown Shell (`dts`) installed on the base station
 
+- A Duckietown account, to sign in to the Dashboard
+
 - Several minutes; the exact duration depends on the images to download and the network connection
 ---
 - Updated Duckiedrone containers and base-station tools
+
+- A signed-in Dashboard
 
 - A Duckiedrone ready to fly from the Dashboard
 ```
@@ -110,7 +114,31 @@ http://ROBOT_IP/
 
 The first time the Dashboard is opened on a freshly flashed Duckiedrone, it shows a four-step **setup wizard**. Complete the steps until the **Overview** tab appears.
 
-After the setup, the Dashboard opens directly on the **Overview** tab.
+(dd24-dashboard-sign-in)=
+### Sign in
+
+Without signing in, the Dashboard is read-only. The widgets show live data, but the Duckiedrone ignores every command sent from the Dashboard: the **Flight Mode** bar, arming, flight modes, **KILL**, the **Remote Control** and **Auto Hover** widgets, and the **GYRO** and **LEVEL** calibrations.
+
+Sign in before flying:
+
+1. Click **Sign in** at the top right of the Dashboard.
+
+2. Click **Sign in with Duckietown**.
+
+3. Paste the personal Duckietown token and click **Login**. The **Get your token** link opens [hub.duckietown.com/profile](https://hub.duckietown.com/profile/), where the token is shown.
+
+    ```{figure} ../_images/dashboard/dashboard-sign-in.png
+    :name: fig-dashboard-sign-in
+    :align: center
+    :width: 70%
+    :alt: Sign in with Duckietown window with the Your Token field, the Get your token link, and the Close and Login buttons
+
+    The **Sign in with Duckietown** window.
+    ```
+
+4. The Dashboard opens the profile page, and the user name replaces **Sign in** at the top right. Click the name of the Duckiedrone at the top left to go back to the tabs.
+
+Back on the tabs, the Dashboard shows the **Overview** tab.
 
 ```{figure} ../_images/dashboard/info-tab.png
 :name: fig-environment-setup-info-tab
@@ -128,10 +156,10 @@ Click the **Mission Control** tab.
 ---
 - The top bar reads **Bridge connected**.
 
-- In **Heartbeats Monitor**, the `ALTITUDE` tile reads `OK`.
+- In **Heartbeats Monitor**, the `ALTITUDE` and `JOYSTICK` tiles read `OK`.
 ```
 
-Together, these show that the Duckiedrone containers are running and the Dashboard is receiving ROS 2 data.
+Together, these show that the Duckiedrone containers are running, the Dashboard is receiving ROS 2 data, and the Dashboard is signed in.
 
 The software stack is ready. Next, explore the Dashboard in more detail in [](dd24-dashboard-overview), which explains each tab and every widget used to fly the Duckiedrone.
 
@@ -153,6 +181,12 @@ The Duckiedrone is missing from `dts fleet discover`, or its `Status` does not r
 A container does not read `healthy` in Portainer.
 ---
 Update the Duckiedrone again as described in step 2. If the problem persists, see [](dd24-troubleshooting-containers).
+```
+
+```{trouble}
+The `JOYSTICK` tile reads `STALE`.
+---
+The Dashboard is not signed in. Sign in as described in [](dd24-dashboard-sign-in).
 ```
 
 ```{trouble}
