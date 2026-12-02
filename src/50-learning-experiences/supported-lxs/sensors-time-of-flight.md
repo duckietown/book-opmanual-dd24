@@ -136,7 +136,7 @@ Cloning the repository directly also works, at the cost of not being able to pus
     dts update
     ```
 
-- 💻 Update the computer and the Duckiedrone: follow [](dd24-software-update).
+- 💻 Update the computer and the Duckiedrone: follow [](dd24-lx-system-update).
 
 (lx-ssl-setup-dd-sensor-tof)=
 ## SSL Certificate Setup
