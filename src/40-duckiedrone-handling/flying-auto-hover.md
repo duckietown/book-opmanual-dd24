@@ -1,5 +1,5 @@
 ```{seo}
-:description: Fly the Duckiedrone DD24-B in AUTO HOVER from the Dashboard, where optical flow and the hover controller hold its height and position, and nudges move it.
+:description: Fly the Duckiedrone DD24-B in AUTO HOVER from the Dashboard, where optical flow and the hover controller hold its height and its speed over the floor at zero, and nudges move it.
 :keywords: Duckiedrone, DD24, auto hover, optical flow, hover controller, OFFBOARD, nudge, take off, land, Dashboard
 ```
 
@@ -15,7 +15,7 @@
 
 - A matte, highly textured floor under the flight area
 ---
-- A Duckiedrone that takes off, hovers in place, moves on request, and lands on its own
+- A Duckiedrone that takes off, hovers, moves on request, and lands on its own
 
 - A duckie captain with both hands free
 ```
@@ -28,17 +28,17 @@ In **AUTO HOVER**, two programs running on the Duckiedrone fly it instead of the
 
 The Dashboard only sends requests, such as take off, move forward, or land. The controller decides how to fly them, and answers in the **DRONE SAYS** section of the **Auto Hover** widget, described in [](dd24-dashboard-auto-hover).
 
-| What | Value |
-| --- | --- |
-| Hover height after takeoff | `0.6 m` |
-| Climb and descent speed | `10 cm/s` |
-| One **FORWARD**, **BACK**, **LEFT**, or **RIGHT** press | About `15 cm`, in `2 s` |
-| One **UP** or **DOWN** press | `10 cm`, between `0.4 m` and `0.7 m` |
-| Next press accepted | `2 s` after the previous move ends |
-| Lands on its own above | `0.8 m` (`1.5 m` on a virtual Duckiedrone in the Duckiematrix) |
+```{figure} ../_images/dashboard/mission-control-auto-hover.png
+:name: fig-flying-auto-hover-card
+:align: center
+:width: 90%
+:alt: Auto Hover widget while the Duckiedrone hovers, with the FLIGHT, MOVE, HEIGHT, and DRONE SAYS sections, and DRONE SAYS reading Holding at 60 cm
+
+The **Auto Hover** widget while the Duckiedrone hovers.
+```
 
 ```{attention}
-The hover controller holds the Duckiedrone over a spot of the floor, not over a point in the room. It does not see walls or obstacles. Small pushes, such as a draft, still move it a few centimeters before it stops.
+The hover controller holds the speed of the Duckiedrone over the floor at zero, not its position. After a push or a draft, it stops where it ended up and does not come back, and a slow drift adds up over a long hover. It does not see walls or obstacles.
 ```
 
 (dd24-flying-auto-hover-install)=
@@ -48,27 +48,42 @@ Update the Duckiedrone before the first flight in **AUTO HOVER**, as described i
 
 ## Switch to AUTO HOVER
 
-```{figure} ../_images/dashboard/mission-control-flight-mode.png
-:name: fig-flying-auto-hover-flight-mode
-:align: center
-:width: 50%
-:alt: Flight Mode bar with the MANUAL FLIGHT and AUTO HOVER buttons, AUTO HOVER selected and reading ready
-
-The **Flight Mode** bar, with **AUTO HOVER** selected and ready.
-```
-
 1. Place the Duckiedrone on the floor, camera forward, and keep it disarmed.
 
-2. In the **Flight Mode** bar, click **AUTO HOVER**. The Dashboard starts `optical-flow`, then `pid-controller`. **AUTO HOVER** reads `starting...` with the seconds elapsed, then `● ready`.
+2. In the **Flight Mode** bar, click **AUTO HOVER**. The Dashboard starts `optical-flow`, then `pid-controller`, and **AUTO HOVER** reads `starting...` with the seconds elapsed.
 
-3. Check what changed on **Mission Control**:
-    - The **Auto Hover** widget replaces the **Remote Control** widget.
+    ```{figure} ../_images/dashboard/flight-mode-starting.png
+    :name: fig-flying-auto-hover-starting
+    :align: center
+    :width: 60%
+    :alt: Flight Mode bar with AUTO HOVER selected and reading starting... 1 s
 
-    - The **FLIGHT MODE** column of the **Arm / Disarm** widget shows only **OFFBOARD**.
+    **AUTO HOVER** starting.
+    ```
 
-    - **DRONE SAYS** reads `Ready: press ARM, then TAKE OFF.`
+3. Wait for **AUTO HOVER** to read `● ready`.
 
-The keyboard does not fly the Duckiedrone in **AUTO HOVER**, and <kbd>Space</kbd> does nothing.
+    ```{figure} ../_images/dashboard/flight-mode-ready.png
+    :name: fig-flying-auto-hover-flight-mode
+    :align: center
+    :width: 60%
+    :alt: Flight Mode bar with AUTO HOVER selected and reading ready
+
+    **AUTO HOVER** ready.
+    ```
+
+4. Check that the **Auto Hover** widget has replaced the **Remote Control** widget, and that **DRONE SAYS** reads `Ready: press ARM, then TAKE OFF.`
+
+    ```{figure} ../_images/dashboard/auto-hover-ready.png
+    :name: fig-flying-auto-hover-ready
+    :align: center
+    :width: 90%
+    :alt: Auto Hover widget before arming, with the TAKE OFF and LAND buttons, striped arrows with a dashed border, and DRONE SAYS reading Ready, press ARM, then TAKE OFF
+
+    The **Auto Hover** widget before arming. The striped arrows with a dashed border are unavailable until the Duckiedrone hovers.
+    ```
+
+The keyboard does not fly the Duckiedrone in **AUTO HOVER**, and <kbd>Space</kbd> does nothing. The **FLIGHT MODE** column of the **Arm / Disarm** widget shows only **OFFBOARD**.
 
 ```{note}
 Fly from one Dashboard tab only. The tab that switched to **AUTO HOVER**, or that sent a flight command, is the pilot tab. If the pilot tab is closed or loses its connection for `2 s` while the Duckiedrone flies, the Duckiedrone lands. Other tabs show the flight but do not keep it alive.
@@ -76,11 +91,38 @@ Fly from one Dashboard tab only. The tab that switched to **AUTO HOVER**, or tha
 
 ## Take off
 
-1. Click the **ARM / DISARM** button. In **AUTO HOVER**, the request goes to the hover controller, which switches PX4 to `OFFBOARD`, arms it, and keeps the current heading. The **OFFBOARD** button becomes highlighted, the **ARM / DISARM** button reads `ARMED`, and the motors spin at idle speed.
+1. Click the **ARM / DISARM** button. In **AUTO HOVER**, the request goes to the hover controller, which switches PX4 to `OFFBOARD`, arms it, and keeps the current heading. The button reads `ARMED`, **OFFBOARD** becomes highlighted, and the motors spin at idle speed.
+
+    ```{figure} ../_images/dashboard/auto-hover-arm-disarm.png
+    :name: fig-flying-auto-hover-armed
+    :align: center
+    :width: 50%
+    :alt: Arm / Disarm widget reading ARMED, with the OFFBOARD flight mode button highlighted and the KILL button
+
+    The **Arm / Disarm** widget, armed in **AUTO HOVER**.
+    ```
 
 2. Click **TAKE OFF**. PX4 disarms a Duckiedrone that has not taken off about 10 seconds after arming, so click **TAKE OFF** soon after arming, or arm again. The Duckiedrone climbs to `0.6 m` in about 6 seconds, and **DRONE SAYS** reads `Taking off to 60 cm, holding position.`
 
-3. Wait for **DRONE SAYS** to read `Holding at 60 cm.` The Duckiedrone now holds its height and its spot over the floor, and the arrows of the **Auto Hover** widget become available.
+    ```{figure} ../_images/dashboard/auto-hover-taking-off.png
+    :name: fig-flying-auto-hover-taking-off
+    :align: center
+    :width: 90%
+    :alt: Auto Hover widget during takeoff, with striped arrows and DRONE SAYS reading Taking off to 60 cm, holding position
+
+    Taking off. The arrows stay unavailable during the climb.
+    ```
+
+3. Wait for **DRONE SAYS** to read `Holding at 60 cm.` The Duckiedrone now holds its height and keeps its speed over the floor near zero, the arrows become available, and the **Altitude** widget reads about `0.6 m`.
+
+    ```{figure} ../_images/dashboard/auto-hover-altitude.png
+    :name: fig-flying-auto-hover-altitude
+    :align: center
+    :width: 60%
+    :alt: Altitude widget with the altitude line flat at about 0.6 meters
+
+    The **Altitude** widget while the Duckiedrone hovers at `0.6 m`.
+    ```
 
 ```{danger}
 Keep hands away from the propellers while the Duckiedrone is armed. Keep the mouse pointer near **KILL**: it stops the motors immediately, in both flight modes.
@@ -89,30 +131,35 @@ Keep hands away from the propellers while the Duckiedrone is armed. Keep the mou
 (dd24-flying-auto-hover-nudge)=
 ## Move the Duckiedrone with nudges
 
-```{figure} ../_images/dashboard/mission-control-auto-hover.png
-:name: fig-flying-auto-hover-card
-:align: center
-:width: 90%
-:alt: Auto Hover widget while the Duckiedrone hovers, with DRONE SAYS reading Holding at 60 cm
-
-The **Auto Hover** widget while the Duckiedrone hovers.
-```
-
-A nudge is one small move: press an arrow once, the Duckiedrone moves a little, stops, and holds its new spot on its own. There is no button to hold down.
+A nudge is one small move: press an arrow once, the Duckiedrone moves a little, then stops on its own. There is no button to hold down.
 
 - **MOVE**: **FORWARD**, **BACK**, **LEFT**, and **RIGHT** move the Duckiedrone about `15 cm`, relative to its nose, the side with the camera. **LEFT** and **RIGHT** slide it sideways; the nose keeps pointing the same way.
 
 - **HEIGHT**: **UP** and **DOWN** move the hover height by `10 cm`, between `0.4 m` and `0.7 m`. At `0.7 m` **UP** becomes unavailable, and at `0.4 m` **DOWN** does.
 
-One nudge runs at a time. While the Duckiedrone moves, the pressed arrow stays filled and the other arrows are disabled. The next press is accepted `2 s` after the move ends.
+```{figure} ../_images/dashboard/auto-hover-nudge.png
+:name: fig-flying-auto-hover-nudge
+:align: center
+:width: 90%
+:alt: Auto Hover widget during a LEFT nudge, with the LEFT arrow filled and DRONE SAYS reading Moving to the left 15 cm
 
-An arrow drawn with stripes and a dashed border is unavailable: the Duckiedrone is not hovering yet, is landing, or is at a height limit.
+A **LEFT** nudge running: the pressed arrow is filled until the move ends.
+```
 
-To move further, press the same arrow again after each move ends.
+One nudge runs at a time. While the Duckiedrone moves, the other arrows are disabled. The next press is accepted `2 s` after the move ends. To move further, press the same arrow again after each move ends.
 
 ## Land
 
 1. Click **LAND**. The Duckiedrone descends at `10 cm/s`, and **DRONE SAYS** reads `Landing.` Close to the floor, the controller brings the motors down to idle.
+
+    ```{figure} ../_images/dashboard/auto-hover-landing.png
+    :name: fig-flying-auto-hover-landing
+    :align: center
+    :width: 90%
+    :alt: Auto Hover widget during landing, with striped arrows and DRONE SAYS reading Landing
+
+    Landing. The arrows stay unavailable until the next takeoff.
+    ```
 
 2. Disarm with the **ARM / DISARM** button, or wait a few seconds for PX4 to disarm on its own.
 
@@ -125,18 +172,36 @@ After the first flight in **AUTO HOVER**:
 ```{testexpect}
 Arm, take off, press **LEFT** once, wait for `Holding at 60 cm.`, then land and disarm.
 ---
-- After takeoff, the **Altitude** widget reads about `0.6 m`, and the Duckiedrone stays roughly over its takeoff spot.
+- After takeoff, the **Altitude** widget reads about `0.6 m`, and the Duckiedrone stays near its takeoff spot, drifting slowly at most.
 
-- After **LEFT**, the Duckiedrone slides about a hand width to its left, stops, and holds the new spot.
+- After **LEFT**, the Duckiedrone slides about a hand width to its left, then stops.
 
 - After landing, **Arm / Disarm** reads `DISARMED`, and **Motors PWM** shows all four motors at `0`.
 ```
 
 ## Back to MANUAL FLIGHT
 
+While the Duckiedrone is armed, **MANUAL FLIGHT** is locked and reads `land and disarm to switch`.
+
+```{figure} ../_images/dashboard/flight-mode-armed.png
+:name: fig-flying-auto-hover-locked
+:align: center
+:width: 60%
+:alt: Flight Mode bar with AUTO HOVER reading armed and MANUAL FLIGHT striped and reading land and disarm to switch
+
+**MANUAL FLIGHT** locked while the Duckiedrone is armed.
+```
+
 With the Duckiedrone landed and disarmed, click **MANUAL FLIGHT**. The Dashboard stops `pid-controller`, then `optical-flow`, and sets PX4 back to `STABILIZED`. **MANUAL FLIGHT** reads `stopping...` until both containers have stopped, then the **Remote Control** widget comes back.
 
-While the Duckiedrone is armed, **MANUAL FLIGHT** is locked and reads `land and disarm to switch`.
+```{figure} ../_images/dashboard/flight-mode-stopping.png
+:name: fig-flying-auto-hover-stopping
+:align: center
+:width: 60%
+:alt: Flight Mode bar with MANUAL FLIGHT reading stopping
+
+Back to **MANUAL FLIGHT**: the two containers stopping.
+```
 
 ```{note}
 The two containers restart with the Duckiedrone if they were running when it was switched off. After a reboot, the **Flight Mode** bar can show **AUTO HOVER** selected. Click **MANUAL FLIGHT** to stop them.
@@ -150,10 +215,10 @@ The hover controller never arms the Duckiedrone by itself. Once it flies, it rea
 | Event | What the Duckiedrone does |
 | --- | --- |
 | The pilot tab closes or loses its connection for `2 s` | Lands. |
-| Optical flow stops | Keeps the height and flies level, without holding its spot, so it can drift. **DRONE SAYS** reads `Optical flow stopped: press LAND.`, and **LAND** stays available. Press **LAND**. |
+| Optical flow stops | Keeps the height and flies level, without holding its speed over the floor at zero, so it can drift. **DRONE SAYS** reads `Optical flow stopped: press LAND.`, and **LAND** stays available. Press **LAND**. |
 | The height reading stops | Flies level and descends slowly, and stops the motors after `6 s`. |
-| It climbs above `0.8 m` | Lands. |
-| It leans at its tilt limit of `5°` for `2 s`, for example against a strong push | Stops holding its spot and lands. |
+| It climbs above `0.8 m` (`1.5 m` on a virtual Duckiedrone in the Duckiematrix) | Lands. |
+| It leans at its tilt limit of `5°` for `2 s`, for example against a strong push | Stops holding its speed over the floor and lands. |
 | **KILL** is clicked, or PX4 leaves `OFFBOARD` | Stops sending thrust. |
 
 ```{warning}
@@ -236,7 +301,7 @@ A container failed to start. Read the logs of the container named in the message
 ```{trouble}
 The Duckiedrone drifts in **AUTO HOVER**, or a nudge moves it much less or much more than `15 cm`.
 ---
-Optical flow needs texture to measure the speed. Fly over a matte, highly textured floor, such as a patterned carpet or a printed poster, in a well-lit room. Plain, shiny, or dark floors give poor readings. If the drift is strong and always in the same direction, check the level horizon calibration in [](dd24-sensor-calibration).
+A slow drift is expected: **AUTO HOVER** holds the speed over the floor at zero, not the position. Optical flow needs texture to measure the speed. Fly over a matte, highly textured floor, such as a patterned carpet or a printed poster, in a well-lit room. Plain, shiny, or dark floors give poor readings. If the drift is strong and always in the same direction, check the level horizon calibration in [](dd24-sensor-calibration).
 ```
 
 ```{trouble}

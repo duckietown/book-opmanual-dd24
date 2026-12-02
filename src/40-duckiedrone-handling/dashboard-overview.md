@@ -104,7 +104,7 @@ The **Flight Mode** bar at the top of **Mission Control** selects who flies the 
 
 - **MANUAL FLIGHT**: the pilot flies with the keyboard, through the **Remote Control** widget, with PX4 in `STABILIZED` mode. See [](dd24-flying-manual).
 
-- **AUTO HOVER**: the hover controller on the Duckiedrone holds the height and the position, using optical flow, with PX4 in `OFFBOARD` mode. The pilot sends requests through the **Auto Hover** widget. See [](dd24-flying-auto-hover).
+- **AUTO HOVER**: the hover controller on the Duckiedrone holds the height, and holds the speed over the floor at zero using optical flow, with PX4 in `OFFBOARD` mode. It does not hold the position. The pilot sends requests through the **Auto Hover** widget. See [](dd24-flying-auto-hover).
 
 Clicking **AUTO HOVER** starts the `optical-flow` and `pid-controller` containers, and clicking **MANUAL FLIGHT** stops them. Both buttons are locked while the Duckiedrone is armed. The small text under each button gives its state, as listed in [](dd24-flying-auto-hover-messages).
 
@@ -242,7 +242,7 @@ The **Auto Hover** widget replaces the **Remote Control** widget in **AUTO HOVER
 | Section | What it does |
 | --- | --- |
 | **FLIGHT** | **TAKE OFF** climbs to the hover height, `0.6 m`, and holds it. **LAND** descends and brings the motors down to idle on the floor. **LAND** stays available while the controller runs, also when optical flow stopped. |
-| **MOVE** | One press of **FORWARD**, **BACK**, **LEFT**, or **RIGHT** moves the Duckiedrone about `15 cm`, relative to its nose, then it holds its new spot. |
+| **MOVE** | One press of **FORWARD**, **BACK**, **LEFT**, or **RIGHT** moves the Duckiedrone about `15 cm`, relative to its nose, then it stops. |
 | **HEIGHT** | One press of **UP** or **DOWN** moves the hover height by `10 cm`, between `0.4 m` and `0.7 m`. |
 | **DRONE SAYS** | The answer of the hover controller to the last request, in plain words, and a hint on what to do next. |
 

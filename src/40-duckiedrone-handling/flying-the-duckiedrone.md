@@ -185,9 +185,7 @@ The **Flight Mode** bar at the top of **Mission Control** selects who flies the 
 | Who flies | The pilot, with the keyboard | The hover controller on the Duckiedrone |
 | PX4 flight mode | `STABILIZED` | `OFFBOARD` |
 | Height | Held by the pilot with the throttle | Held by the controller, `0.6 m` after takeoff |
-| Position | Not held: the Duckiedrone drifts | Held over the floor with optical flow |
 | Controls | **Remote Control** widget | **Auto Hover** widget: **TAKE OFF**, **LAND**, and nudges |
-| Needs | A configured Duckiedrone | An up-to-date Duckiedrone and a textured floor |
 
 Fly in **MANUAL FLIGHT** first, to check that the Duckiedrone flies well by hand: [](dd24-flying-manual). Then try **AUTO HOVER**: [](dd24-flying-auto-hover).
 
