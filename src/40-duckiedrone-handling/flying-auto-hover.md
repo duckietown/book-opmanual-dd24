@@ -80,7 +80,7 @@ Update the Duckiedrone before the first flight in **AUTO HOVER**, as described i
     :width: 90%
     :alt: Auto Hover widget before arming, with the TAKE OFF and LAND buttons, striped arrows with a dashed border, and DRONE SAYS reading Ready, press ARM, then TAKE OFF
 
-    The **Auto Hover** widget before arming. The striped arrows with a dashed border are unavailable until the Duckiedrone hovers.
+    The **Auto Hover** widget before arming. The striped arrows with a dashed border are unavailable. Later in the climb they look normal, but they respond only once the Duckiedrone hovers.
     ```
 
 The keyboard does not fly the Duckiedrone in **AUTO HOVER**, and <kbd>Space</kbd> does nothing. The **FLIGHT MODE** column of the **Arm / Disarm** widget shows only **OFFBOARD**.
@@ -143,7 +143,7 @@ A nudge is one small move: press an arrow once, the Duckiedrone moves a little, 
 :width: 90%
 :alt: Auto Hover widget during a LEFT nudge, with the LEFT arrow filled and DRONE SAYS reading Moving to the left 15 cm
 
-A **LEFT** nudge running: the pressed arrow is filled until the move ends.
+A **LEFT** nudge running: the pressed arrow is filled until the Duckiedrone has moved and settled.
 ```
 
 One nudge runs at a time. While the Duckiedrone moves, the other arrows are disabled. The next press is accepted `2 s` after the move ends. To move further, press the same arrow again after each move ends.
@@ -170,7 +170,7 @@ The **ARM / DISARM** button refuses to disarm while the Duckiedrone is in the ai
 After the first flight in **AUTO HOVER**:
 
 ```{testexpect}
-Arm, take off, press **LEFT** once, wait for `Holding at 60 cm.`, then land and disarm.
+Arm, take off, and wait for `Holding at 60 cm.` Press **LEFT** once, wait for `Holding at 60 cm.` again, then land and disarm.
 ---
 - After takeoff, the **Altitude** widget reads about `0.6 m`, and the Duckiedrone stays near its takeoff spot, drifting slowly at most.
 
@@ -219,7 +219,8 @@ The hover controller never arms the Duckiedrone by itself. Once it flies, it rea
 | The height reading stops | Flies level and descends slowly, and stops the motors after `6 s`. |
 | It climbs above `0.8 m` (`1.5 m` on a virtual Duckiedrone in the Duckiematrix) | Lands. |
 | It leans at its tilt limit of `5°` for `2 s`, for example against a strong push | Stops holding its speed over the floor and lands. |
-| **KILL** is clicked, or PX4 leaves `OFFBOARD` | Stops sending thrust. |
+| **KILL** is clicked | The motors stop immediately, so a flying Duckiedrone falls. |
+| PX4 leaves `OFFBOARD` | The hover controller stops sending commands and no longer flies the Duckiedrone. Be ready to click **KILL**. |
 
 ```{warning}
 The hover controller does not land on a low battery. Watch the **Battery** widget and land before it reads `LOW`.
@@ -234,14 +235,14 @@ The small text under each button of the **Flight Mode** bar gives its state:
 
 | Text | Meaning |
 | --- | --- |
-| `starting...` | The containers are starting, with the seconds elapsed. |
+| `starting...` | The containers are starting. |
 | `● ready` | **AUTO HOVER** is ready to arm. |
 | `● armed` | The Duckiedrone is armed in **AUTO HOVER**. |
 | `optical flow stopped` | The controller runs, but optical flow stopped. Land. |
 | `stopping...` | The containers are stopping. |
 | `land and disarm to switch` | The Duckiedrone is armed, so the switch is locked. |
 | `waiting for the drone` | No fresh state from the flight controller yet, so the switch is locked. |
-| `not installed` | The Duckiedrone needs an update: see [](dd24-environment-setup). The bar also prints a `dts stack up` command, which installs the same containers as the update. |
+| `not installed` | The Duckiedrone needs an update: see [](dd24-environment-setup). The bar also prints a `dts stack up` command, which installs the same containers and starts them. |
 
 ### DRONE SAYS
 
@@ -258,8 +259,8 @@ The small text under each button of the **Flight Mode** bar gives its state:
 | `Cannot take off: the drone is not on the floor (... m).` | The height reading is above `5 cm`. | Disarm, place the Duckiedrone on the floor, and try again. |
 | `Cannot take off: no height reading yet.` | The altitude node does not publish. | Check that the `ALTITUDE` tile of **Heartbeats Monitor** reads `OK`. |
 | `Cannot take off: optical flow is not running yet.` | Optical flow has not started. | Wait for `● ready`. If it does not come, see the troubleshooting below. |
-| `Nudges work once it hovers.` | An arrow was pressed before the hover. | Wait for `Holding at 60 cm.` |
-| `Wait: the drone is still moving.` | A move is still running. | Press again `2 s` after the move ends. |
+| `Nudges work once it hovers.` | A reminder shown before the hover, while the arrows are unavailable. | Wait for `Holding at 60 cm.` |
+| `Wait: the drone is still moving.` | A move requested from another tab is still running. | Press again `2 s` after the move ends. |
 | `Cannot move: optical flow has no speed reading.` | Optical flow cannot measure the speed. | Land, and check the floor and the light. |
 | `Already at the top: 70 cm.` or `Already at the bottom: 40 cm.` | A height limit is reached. | Press the other height arrow. |
 | `Optical flow stopped: press LAND.` | Optical flow stopped while the controller runs. | Press **LAND**. |
@@ -277,7 +278,7 @@ Update the Duckiedrone as described in [](dd24-environment-setup), then reload t
 ```{trouble}
 The **AUTO HOVER** button is disabled.
 ---
-- Under the button, `not installed`: update the Duckiedrone as described in [](dd24-environment-setup). The bar also prints a `dts stack up` command, which installs the same containers as the update.
+- Under the button, `not installed`: update the Duckiedrone as described in [](dd24-environment-setup).
 
 - `land and disarm to switch`: the Duckiedrone is armed. Land and disarm first.
 

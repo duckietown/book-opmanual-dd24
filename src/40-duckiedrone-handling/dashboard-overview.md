@@ -128,7 +128,7 @@ The **Arm / Disarm** widget is the primary flight control. It has three columns:
 
 - **ACTIONS**, on the right: a red **KILL** button that stops the motor outputs immediately when clicked, in both flight modes.
 
-No flight mode is selected by default. A flight mode button becomes highlighted only once PX4 has entered that mode, and stays unhighlighted if PX4 refuses it.
+A flight mode may not be selected after the Duckiedrone starts. A flight mode button becomes highlighted only once PX4 has entered that mode, and stays unhighlighted if PX4 refuses it.
 
 The widget shows the live state of the flight controller. It reads `/mavros/state` and updates the ARM / DISARM and FLIGHT MODE buttons whenever that state changes. If the ARM / DISARM button changes on its own, the flight controller really changed state, for example after an auto-disarm.
 
@@ -246,7 +246,7 @@ The **Auto Hover** widget replaces the **Remote Control** widget in **AUTO HOVER
 | **HEIGHT** | One press of **UP** or **DOWN** moves the hover height by `10 cm`, between `0.4 m` and `0.7 m`. |
 | **DRONE SAYS** | The answer of the hover controller to the last request, in plain words, and a hint on what to do next. |
 
-The arrows work only while the Duckiedrone hovers, and one at a time. A pressed arrow stays filled while the Duckiedrone moves. An arrow drawn with stripes and a dashed border is unavailable. Arming and disarming stay on the **Arm / Disarm** widget.
+The arrows work only while the Duckiedrone hovers, and one at a time. A pressed arrow stays filled until the Duckiedrone has moved and settled. An arrow drawn with stripes and a dashed border is unavailable. During the climb and during a move, the arrows look normal but do not respond until the Duckiedrone holds again. Arming and disarming stay on the **Arm / Disarm** widget.
 
 See [](dd24-flying-auto-hover) for a full flight, and [](dd24-flying-auto-hover-messages) for the **DRONE SAYS** messages that need an action.
 

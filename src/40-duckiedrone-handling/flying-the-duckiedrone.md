@@ -125,7 +125,7 @@ There are two ways to stop the motors, and they do not behave the same:
 
 - **KILL** forces the disarm. The motors stop immediately, so a flying Duckiedrone falls. Use it only in an emergency.
 
-On the ground, disarm with <kbd>Space</kbd>. In the air, be ready to click **KILL** at any moment.
+On the ground, disarm with <kbd>Space</kbd> in **MANUAL FLIGHT**. In **AUTO HOVER**, <kbd>Space</kbd> does nothing: disarm with the **ARM / DISARM** button. In the air, be ready to click **KILL** at any moment.
 ```
 
 This test is done in **MANUAL FLIGHT**, in `STABILIZED` mode, whichever flight mode comes next. See [](dd24-dashboard-overview) for the keys used below.
@@ -134,7 +134,7 @@ This test is done in **MANUAL FLIGHT**, in `STABILIZED` mode, whichever flight m
 
 2. In the **Remote Control** widget, check that the throttle gauge reads `0`. If it does not, press <kbd>Space</kbd>.
 
-3. In the **Arm / Disarm** widget, click **STABILIZED**. No flight mode is selected by default. The button becomes highlighted only once PX4 has entered the mode; if it stays unhighlighted, PX4 refused the mode, so do not arm.
+3. In the **Arm / Disarm** widget, click **STABILIZED**. A flight mode may not be selected after the Duckiedrone starts. The button becomes highlighted only once PX4 has entered the mode; if it stays unhighlighted, PX4 refused the mode, so do not arm.
 
 4. Click the **ARM / DISARM** button. The motors start spinning at idle speed as soon as the Duckiedrone is armed, so keep hands and objects clear of the propellers before clicking.
     - If the motors spin fast or make strange noises, **immediately** disarm with <kbd>Space</kbd>, or click **KILL** if the Duckiedrone does not respond.
