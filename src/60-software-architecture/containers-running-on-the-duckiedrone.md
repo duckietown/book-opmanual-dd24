@@ -19,7 +19,7 @@ ssh duckie@ROBOT_NAME.local
 docker ps
 ```
 
-After a standard update, this list normally includes the containers from the three default stacks, plus containers from any separately started stacks.
+After a standard update, this list normally includes the containers from the four default stacks, plus containers from any separately started stacks.
 
 ## Stacks
 
@@ -28,7 +28,7 @@ After a standard update, this list normally includes the containers from the thr
 | `robot/basics` | Container management and the key-value store | Fresh image and standard update |
 | `duckietown/duckiedrone` | Message backbone, sensor drivers, simulation support, device services | Standard update |
 | `ros2/duckiedrone` | ROS 2 transport and bridges | Standard update |
-| `ros2-core/duckiedrone` | Altitude functionality | Separate stack; not selected by the standard update |
+| `ros2-core/duckiedrone` | Altitude functionality | Standard update |
 | `duckiedrone/extra_sensors` | The front, left, right and top ToF sensors | On request only |
 | `duckiedrone/extra_tools` | Tools for inspecting the Duckiedrone | On request only |
 | `duckiedrone/optical_flow` | Optical flow and the hover controller used by AUTO HOVER | Installed, not started, by the standard update; started and stopped from the Dashboard |
@@ -64,7 +64,7 @@ ros2/duckiedrone
   ros2-px4-calibration
   ros2-rosbridge-websocket
 
-ros2-core/duckiedrone (separate, not selected by the standard update)
+ros2-core/duckiedrone
   altitude
 
 duckiedrone/extra_sensors (on request only)

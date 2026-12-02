@@ -58,7 +58,7 @@ The current stack uses `driver-tof-bottom` and `ros2-tof-bottom`. PX4's EKF2 use
 
 ## Autonomous flight functionality
 
-The default Duckiedrone update starts the `robot/basics`, `duckietown/duckiedrone`, and `ros2/duckiedrone` stacks. These stacks do not declare an autonomous horizontal position-control node; the `duckiedrone/optical_flow` stack, installed by the update but started only from the Dashboard, adds one, described in the PID and Optical Flow sections below. A separate `ros2-core/duckiedrone` stack defines an `altitude` container, but it is not part of the default update stack set. The supplied PX4 configuration disables GPS, external vision, and optical-flow fusion, so it does not provide a standard autonomous horizontal position-control pipeline. PX4 `OFFBOARD` mode is available only when a custom controller supplies compatible setpoints and the estimates required by those setpoints.
+The default Duckiedrone update starts the `robot/basics`, `duckietown/duckiedrone`, `ros2/duckiedrone`, and `ros2-core/duckiedrone` stacks; `ros2-core/duckiedrone` runs the `altitude` container. These stacks do not declare an autonomous horizontal position-control node; the `duckiedrone/optical_flow` stack, installed by the update but started only from the Dashboard, adds one, described in the PID and Optical Flow sections below. The supplied PX4 configuration disables GPS, external vision, and optical-flow fusion, so it does not provide a standard autonomous horizontal position-control pipeline. PX4 `OFFBOARD` mode is available only when a custom controller supplies compatible setpoints and the estimates required by those setpoints.
 
 ### PID
 
