@@ -1,0 +1,5 @@
+/* table cells are left-aligned: justified text stretches narrow columns */
+#main-content td p,
+#main-content th p {
+    text-align: left;
+}
