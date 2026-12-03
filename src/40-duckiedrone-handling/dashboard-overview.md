@@ -1,15 +1,11 @@
 ```{seo}
-:description: Overview of the Duckiedrone Dashboard, covering its tabs, signing in, the Overview tab, and each Mission Control widget used to monitor and fly the Duckiedrone DD24-B.
-:keywords: Duckiedrone, DD24, Dashboard, Mission Control, Overview, sign in, widgets, arming, flight modes, virtual joystick, keyboard control
+:description: Overview of the Duckiedrone Dashboard, covering its tabs, the Overview tab, and each Mission Control widget used to monitor and fly the Duckiedrone DD24-B.
+:keywords: Duckiedrone, DD24, Dashboard, Mission Control, Overview, sign in, widgets, arming, flight mode, manual flight, auto hover, keyboard control
 ```
 
 ```{needget}
-- A Duckiedrone with the Dashboard reachable: [](dd24-environment-setup)
-
-- A Duckietown account
+- A Duckiedrone with the Dashboard reachable and signed in: [](dd24-environment-setup)
 ---
-- A signed-in Dashboard, ready to control the Duckiedrone
-
 - Knowledge of the Overview tab and of every Mission Control widget
 ```
 
@@ -36,30 +32,6 @@ The tabs of the Dashboard.
 | **File Manager** | The files stored on the Duckiedrone. |
 | **Portainer** | The containers running on the Duckiedrone, as described in [](dd24-troubleshooting-containers). |
 | **Robot Settings** | Robot settings such as the hostname, data-sharing permissions, and robot type. |
-
-(dd24-dashboard-sign-in)=
-## Sign in
-
-Without signing in, the Dashboard is read-only. The widgets show live data, but the Duckiedrone ignores every command sent from the Dashboard: arming, flight modes, **KILL**, the **Remote Control** widget, and the **GYRO** and **LEVEL** calibrations.
-
-Sign in before flying:
-
-1. Click **Sign in** at the top right of the Dashboard.
-
-2. Click **Sign in with Duckietown**.
-
-3. Paste the personal Duckietown token and click **Login**. The **Get your token** link opens [hub.duckietown.com/profile](https://hub.duckietown.com/profile/), where the token is shown.
-
-    ```{figure} ../_images/dashboard/dashboard-sign-in.png
-    :name: fig-dashboard-sign-in
-    :align: center
-    :width: 70%
-    :alt: Sign in with Duckietown window with the Your Token field, the Get your token link, and the Close and Login buttons
-
-    The **Sign in with Duckietown** window.
-    ```
-
-4. The Dashboard opens the profile page, and the user name replaces **Sign in** at the top right. Click the name of the Duckiedrone at the top left to go back to the tabs.
 
 (dd24-dashboard-info)=
 ## Overview
@@ -94,26 +66,47 @@ From top to bottom, it shows:
 :name: fig-dashboard-mission-control-default
 :align: center
 :width: 90%
-:alt: Mission Control tab with numbered markers on the top bar (1), Camera (2), Arm / Disarm (3), Battery (4), Remote Control (5), Motors PWM (6), Heartbeats Monitor (7), Joystick Heartbeat (8), Altitude (9), Time-of-Flight (10), and IMU - Orientation (11)
+:alt: Mission Control tab with numbered markers on the top bar (1), Flight Mode (2), Camera (3), Arm / Disarm (4), Battery (5), Remote Control (6), Motors PWM (7), Heartbeats Monitor (8), Joystick Heartbeat (9), Altitude (10), Time-of-Flight (11), and IMU - Orientation (12)
 
-The default Duckiedrone mission, signed in and before arming. The numbers match the table below.
+The default Duckiedrone mission, signed in, in **MANUAL FLIGHT** and before arming. The numbers match the table below.
 ```
 
 | # | Widget | What it shows |
 | --- | --- | --- |
-| 1 | Top bar | The connected vehicle, the loaded mission, and the bridge status. **Bridge connected** means the Dashboard is receiving ROS 2 data from the Duckiedrone. The buttons on the right (**New**, **Open**, **Save**, **Save as**, **Add block**) create, load, and save missions, and add widgets to the current one. |
-| 2 | **Camera** | The live image from the onboard camera. |
-| 3 | **Arm / Disarm** | Arms and disarms the Duckiedrone, selects the flight mode, and stops the motors in an emergency: see [](dd24-dashboard-arm-disarm). |
-| 4 | **Battery** | The battery charge, in percent, and the battery voltage, from the flight controller on `/mavros/battery`. The fill of the battery icon shrinks and changes color as the charge drops, and a `LOW` label appears at `20%` or below. PX4 refuses to arm when the charge is below `20%`. The widget shows `--` when no battery data has arrived for 10 seconds. |
-| 5 | **Remote Control** | The virtual joystick used to fly in `STABILIZED` mode, driven from the keyboard: see [](dd24-dashboard-remote-control). |
-| 6 | **Motors PWM** | The output sent to each of the four motors, one line per motor. All four read `0` while the Duckiedrone is disarmed. |
-| 7 | **Heartbeats Monitor** | Which nodes are running: see [](dd24-dashboard-heartbeats). |
-| 8 | **Joystick Heartbeat** | The heartbeat of the virtual joystick in the **Remote Control** widget. It reads `PUBLISHING`. |
-| 9 | **Altitude** | The altitude estimate and its reference, in meters, from the altitude node. |
-| 10 | **Time-of-Flight** | The distance measured by each Time-of-Flight sensor, in meters, one line per sensor (`Bottom`, `Front`, `Left`, `Right`, `Top`). The default Duckiedrone software runs only the `Bottom` sensor. |
-| 11 | **IMU - Orientation** | The `Roll`, `Pitch`, and `Yaw` angles of the Duckiedrone, in degrees, from the flight controller. The **GYRO** and **LEVEL** buttons start the PX4 gyroscope and level-horizon calibrations, as an alternative to [QGroundControl](dd24-sensor-calibration), and the bar next to them shows the calibration status. |
+| 1 | Top bar | The connected vehicle, the loaded mission, and the bridge status. **Bridge connected** means the Dashboard is receiving ROS 2 data from the Duckiedrone. The buttons on the right (**New**, **Open**, **Save**, **Save as**, **Add block**, **Mission Control Settings**) create, load, and save missions, add widgets to the current one, and open the settings of **Mission Control**. |
+| 2 | **Flight Mode** | Switches between **MANUAL FLIGHT** and **AUTO HOVER**: see [](dd24-dashboard-flight-mode). |
+| 3 | **Camera** | The live image from the onboard camera. |
+| 4 | **Arm / Disarm** | Arms and disarms the Duckiedrone, selects the flight mode, and stops the motors in an emergency: see [](dd24-dashboard-arm-disarm). |
+| 5 | **Battery** | The battery charge, in percent, and the battery voltage, from the flight controller on `/mavros/battery`. The fill of the battery icon shrinks and changes color as the charge drops, and a `LOW` label appears at `20%` or below. PX4 refuses to arm when the charge is below `20%`. The widget shows `--` when no battery data has arrived for 10 seconds. |
+| 6 | **Remote Control** | The virtual joystick used to fly in **MANUAL FLIGHT**, driven from the keyboard: see [](dd24-dashboard-remote-control). In **AUTO HOVER**, the **Auto Hover** widget takes its place: see [](dd24-dashboard-auto-hover). |
+| 7 | **Motors PWM** | The output sent to each of the four motors, one line per motor. All four read `0` while the Duckiedrone is disarmed. |
+| 8 | **Heartbeats Monitor** | Which nodes are running: see [](dd24-dashboard-heartbeats). |
+| 9 | **Joystick Heartbeat** | The heartbeat of the virtual joystick in the **Remote Control** widget. It reads `PUBLISHING`. |
+| 10 | **Altitude** | The altitude estimate and its reference, in meters, from the altitude node. |
+| 11 | **Time-of-Flight** | The distance measured by each Time-of-Flight sensor, in meters, one line per sensor (`Bottom`, `Front`, `Left`, `Right`, `Top`). The default Duckiedrone software runs only the `Bottom` sensor. |
+| 12 | **IMU - Orientation** | The `Roll`, `Pitch`, and `Yaw` angles of the Duckiedrone, in degrees, from the flight controller. The **GYRO** and **LEVEL** buttons start the PX4 gyroscope and level-horizon calibrations, as an alternative to [QGroundControl](dd24-sensor-calibration), and the bar next to them shows the calibration status. |
 
-The **Arm / Disarm**, **Remote Control**, and **Heartbeats Monitor** widgets are used to fly, and are described in detail below.
+The **Flight Mode**, **Arm / Disarm**, **Remote Control**, **Auto Hover**, and **Heartbeats Monitor** widgets are used to fly, and are described in detail below.
+
+(dd24-dashboard-flight-mode)=
+### Flight Mode
+
+```{figure} ../_images/dashboard/mission-control-flight-mode.png
+:name: fig-dashboard-mission-control-flight-mode
+:align: center
+:width: 50%
+:alt: Flight Mode bar with the MANUAL FLIGHT and AUTO HOVER buttons, AUTO HOVER selected and reading ready
+
+The **Flight Mode** bar, with **AUTO HOVER** selected and ready.
+```
+
+The **Flight Mode** bar at the top of **Mission Control** selects who flies the Duckiedrone:
+
+- **MANUAL FLIGHT**: the pilot flies with the keyboard, through the **Remote Control** widget, with PX4 in `STABILIZED` mode. See [](dd24-flying-manual).
+
+- **AUTO HOVER**: the hover controller on the Duckiedrone holds the height, and holds the speed over the floor at zero using optical flow, with PX4 in `OFFBOARD` mode. It does not hold the position. The pilot sends requests through the **Auto Hover** widget. See [](dd24-flying-auto-hover).
+
+Clicking **AUTO HOVER** starts the `optical-flow` and `pid-controller` containers, and clicking **MANUAL FLIGHT** stops them. Both buttons are locked while the Duckiedrone is armed. The small text under each button gives its state, as listed in [](dd24-flying-auto-hover-messages).
 
 (dd24-dashboard-arm-disarm)=
 ### Arm / Disarm
@@ -122,22 +115,24 @@ The **Arm / Disarm**, **Remote Control**, and **Heartbeats Monitor** widgets are
 :name: fig-dashboard-mission-control-arm-disarm
 :align: center
 :width: 50%
-:alt: Arm / Disarm widget with the DISARMED button, the STABILIZED and OFFBOARD flight mode buttons, and the KILL button
+:alt: Arm / Disarm widget with the DISARMED button, the highlighted STABILIZED flight mode button, and the KILL button
 
-The **Arm / Disarm** widget.
+The **Arm / Disarm** widget in **MANUAL FLIGHT**.
 ```
 
 The **Arm / Disarm** widget is the primary flight control. It has three columns:
 
 - **ARM / DISARM**, on the left: one button that reads `DISARMED` or `ARMED` and switches between the two when clicked.
 
-- **FLIGHT MODE**, in the middle: two buttons, `STABILIZED` and `OFFBOARD`.
+- **FLIGHT MODE**, in the middle: the PX4 flight mode. It shows only `STABILIZED` in **MANUAL FLIGHT**, and only `OFFBOARD` in **AUTO HOVER**.
 
-- **ACTIONS**, on the right: a red **KILL** button that stops the motor outputs immediately when clicked.
+- **ACTIONS**, on the right: a red **KILL** button that stops the motor outputs immediately when clicked, in both flight modes.
 
-No flight mode is selected by default. A flight mode button becomes highlighted only once PX4 has entered that mode, and stays unhighlighted if PX4 refuses it.
+A flight mode may not be selected after the Duckiedrone starts. A flight mode button becomes highlighted only once PX4 has entered that mode, and stays unhighlighted if PX4 refuses it.
 
 The widget shows the live state of the flight controller. It reads `/mavros/state` and updates the ARM / DISARM and FLIGHT MODE buttons whenever that state changes. If the ARM / DISARM button changes on its own, the flight controller really changed state, for example after an auto-disarm.
+
+In **AUTO HOVER**, the ARM / DISARM button sends its request to the hover controller instead of PX4. The hover controller switches PX4 to `OFFBOARD` and arms it, and refuses to disarm while the Duckiedrone is in the air. Its answers appear in the **Auto Hover** widget.
 
 #### Flight modes
 
@@ -145,11 +140,11 @@ PX4 runs on the Duckiedrone flight controller, and `ros2-mavros` bridges it to R
 
 | Mode | When to use |
 | --- | --- |
-| `STABILIZED` | Manual flight with the **Remote Control** widget. PX4 keeps the Duckiedrone level when roll and pitch are neutral, but the throttle is controlled directly, with no altitude or position hold. It needs only the IMU attitude estimate, so it arms reliably on the Duckiedrone. Use this mode for the first flight. |
-| `OFFBOARD` | Flight driven by an external controller, as in the [PID altitude control learning experience](lx-dd-pid-altitude-control). PX4 tracks the setpoints that an external node publishes on `/mavros/setpoint_*`, and the **Remote Control** widget is ignored. |
+| `STABILIZED` | **MANUAL FLIGHT** with the **Remote Control** widget. PX4 keeps the Duckiedrone level when roll and pitch are neutral, but the throttle is controlled directly, with no altitude or position hold. It needs only the IMU attitude estimate, so it arms reliably on the Duckiedrone. Use this mode for the first flight. |
+| `OFFBOARD` | Flight driven by a controller running on the Duckiedrone: the hover controller in **AUTO HOVER**, or the controller of a learning experience, such as the [PID altitude control learning experience](lx-dd-pid-altitude-control). PX4 follows the setpoints of the controller, and the **Remote Control** widget is ignored. |
 
 ```{important}
-There is no need to click **OFFBOARD**. Once an external setpoint stream is running, the Duckiedrone switches to `OFFBOARD` automatically and the **OFFBOARD** button becomes highlighted. PX4 needs the stream at more than `2 Hz` for more than one second; without it, PX4 stays in the previous mode.
+There is no need to click **OFFBOARD**. In **AUTO HOVER**, the hover controller switches PX4 to `OFFBOARD` when it arms. With a learning experience controller, the Duckiedrone switches to `OFFBOARD` automatically once the setpoint stream is running, while the **Flight Mode** bar stays on **MANUAL FLIGHT**. The FLIGHT MODE column then shows only the **STABILIZED** button, not highlighted, because PX4 is in `OFFBOARD`. PX4 needs the stream at more than `2 Hz` for more than one second; without it, PX4 stays in the previous mode.
 ```
 
 ```{warning}
@@ -174,7 +169,7 @@ The **Remote Control** widget publishes stick values to `/mavros/manual_control/
 
 - **Yaw / Throttle** controller: shows the yaw (left/right) and throttle (up/down) commands. Drive it with the arrow keys (<kbd>←</kbd>, <kbd>→</kbd>, <kbd>↑</kbd>, <kbd>↓</kbd>). Throttle rests at the bottom (`0`) and *holds* wherever released; yaw springs back to center.
 
-In `STABILIZED` mode these controllers fly the Duckiedrone. In `OFFBOARD` mode they are ignored, and the external setpoint publisher is in control.
+In `STABILIZED` mode these controllers fly the Duckiedrone. In `OFFBOARD` mode they are ignored, and the external setpoint publisher is in control. In **AUTO HOVER**, the **Auto Hover** widget replaces this widget, and the keys do nothing.
 
 (dd24-dashboard-keyboard-control)=
 #### Keyboard control
@@ -200,7 +195,7 @@ Because the throttle keys ramp rather than jump straight to a value, the widget 
 
 - **Thrust Cap %**: a hard ceiling on the throttle. The published throttle can never exceed it, whatever the keyboard asks for. Marked as the **red line** on the gauge.
 
-**Hover %** starts at `10` and **Thrust Cap %** at `40`. **Thrust Cap %** starts deliberately low, so the Duckiedrone cannot take off until it is set for that Duckiedrone. Both fields are set during the first flight of each Duckiedrone, as described in [](dd24-flying).
+**Hover %** starts at `10` and **Thrust Cap %** at `40`. **Thrust Cap %** starts deliberately low, so the Duckiedrone cannot take off until it is set for that Duckiedrone. Both fields are set during the first flight of each Duckiedrone, as described in [](dd24-flying-manual).
 
 Both fields are saved in the browser and persist across page reloads, but not across different browsers or devices. Recalibrate when flying from a new machine.
 
@@ -230,6 +225,31 @@ To verify that the keyboard drives the **Remote Control** widget, sign in and ke
 The throttle holds its value and is not reset when the Duckiedrone is armed. Bring it back to `0` with <kbd>Space</kbd> or <kbd>↓</kbd> before arming.
 ```
 
+(dd24-dashboard-auto-hover)=
+### Auto Hover
+
+```{figure} ../_images/dashboard/mission-control-auto-hover.png
+:name: fig-dashboard-mission-control-auto-hover
+:align: center
+:width: 90%
+:alt: Auto Hover widget with the FLIGHT section (TAKE OFF, LAND), the MOVE section (FORWARD, LEFT, RIGHT, BACK), the HEIGHT section (UP, DOWN), and the DRONE SAYS section reading Holding at 60 cm
+
+The **Auto Hover** widget while the Duckiedrone hovers.
+```
+
+The **Auto Hover** widget replaces the **Remote Control** widget in **AUTO HOVER**. It sends requests to the hover controller, and has four sections, from left to right:
+
+| Section | What it does |
+| --- | --- |
+| **FLIGHT** | **TAKE OFF** climbs to the hover height, `0.6 m`, and holds it. **LAND** descends and brings the motors down to idle on the floor. **LAND** stays available while the controller runs, also when optical flow stopped. |
+| **MOVE** | One press of **FORWARD**, **BACK**, **LEFT**, or **RIGHT** moves the Duckiedrone about `15 cm`, relative to its nose, then it stops. |
+| **HEIGHT** | One press of **UP** or **DOWN** moves the hover height by `10 cm`, between `0.4 m` and `0.7 m`. |
+| **DRONE SAYS** | The answer of the hover controller to the last request, in plain words, and a hint on what to do next. |
+
+The arrows work only while the Duckiedrone hovers, and one at a time. A pressed arrow stays filled until the Duckiedrone has moved and settled. An arrow drawn with stripes and a dashed border is unavailable. During the climb and during a move, the arrows look normal but do not respond until the Duckiedrone holds again. Arming and disarming stay on the **Arm / Disarm** widget.
+
+See [](dd24-flying-auto-hover) for a full flight, and [](dd24-flying-auto-hover-messages) for the **DRONE SAYS** messages that need an action.
+
 (dd24-dashboard-heartbeats)=
 ### Heartbeats Monitor
 
@@ -244,8 +264,8 @@ The **Heartbeats Monitor** and **Joystick Heartbeat** widgets.
 
 The **Heartbeats Monitor** has one tile per node: `JOYSTICK`, `ALTITUDE`, `STATE`, and `PID`. A tile reads `OK`, with a filled heart, while its node is publishing, and `STALE`, with an empty heart, when it is not. On the default Duckiedrone software:
 
-- `JOYSTICK` reads `OK` while a signed-in Dashboard has **Mission Control** open. It must read `OK` to fly.
+- `JOYSTICK` reads `OK` while a signed-in Dashboard has **Mission Control** open. It must read `OK` to fly in **MANUAL FLIGHT**.
 
 - `ALTITUDE` reads `OK` while the altitude node publishes, which needs a valid distance from the `Bottom` Time-of-Flight sensor.
 
-- `STATE` and `PID` always read `STALE`, because the default software does not run these nodes.
+- `STATE` and `PID` read `STALE`, also in **AUTO HOVER**: no node of the default software publishes these heartbeats.

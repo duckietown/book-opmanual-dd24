@@ -58,11 +58,11 @@ The current stack uses `driver-tof-bottom` and `ros2-tof-bottom`. PX4's EKF2 use
 
 ## Autonomous flight functionality
 
-The default Duckiedrone update starts the `robot/basics`, `duckietown/duckiedrone`, and `ros2/duckiedrone` stacks. These stacks do not declare an autonomous horizontal position-control node. A separate `ros2-core/duckiedrone` stack defines an `altitude` container, but it is not part of the default update stack set. The supplied PX4 configuration disables GPS, external vision, and optical-flow fusion, so it does not provide a standard autonomous horizontal position-control pipeline. PX4 `OFFBOARD` mode is available only when a custom controller supplies compatible setpoints and the estimates required by those setpoints.
+The default Duckiedrone update starts the `robot/basics`, `duckietown/duckiedrone`, `ros2/duckiedrone`, and `ros2-core/duckiedrone` stacks; `ros2-core/duckiedrone` runs the `altitude` container. These stacks do not declare an autonomous horizontal position-control node; the `duckiedrone/optical_flow` stack, installed by the update but started only from the Dashboard, adds one, described in the PID and Optical Flow sections below. The supplied PX4 configuration disables GPS, external vision, and optical-flow fusion, so it does not provide a standard autonomous horizontal position-control pipeline. PX4 `OFFBOARD` mode is available only when a custom controller supplies compatible setpoints and the estimates required by those setpoints.
 
 ### PID
 
-The legacy `core/duckiedrone` stack declares a `pid-controller` service. PX4's built-in control loops manage attitude, yaw rate, and altitude in the current standard stack. A validated separate PID-controller-node workflow for the Duckiedrone DD24-B is not available; use the supplied PX4 configuration and the guidance in [](dd24-fc-tuning).
+The legacy `core/duckiedrone` stack declares a `pid-controller` service. PX4's built-in control loops manage attitude and yaw rate; use the supplied PX4 configuration and the guidance in [](dd24-fc-tuning). The `duckiedrone/optical_flow` stack runs a `pid-controller` container: the hover controller of **AUTO HOVER**. It holds the height read from the altitude node and zero speed over the floor read from optical flow, and flies PX4 in `OFFBOARD` mode. See [](dd24-flying-auto-hover).
 
 ### State Estimator
 
@@ -70,7 +70,7 @@ The legacy `core/duckiedrone` stack declares a `state-estimator` service. PX4's 
 
 ### Optical Flow
 
-The legacy `core/duckiedrone` stack declares a `visual-odometry` service. The current camera stack streams imagery for the Dashboard but does not deploy an optical-flow node for flight control. The supplied PX4 configuration disables optical-flow fusion.
+The legacy `core/duckiedrone` stack declares a `visual-odometry` service. The `duckiedrone/optical_flow` stack runs an `optical-flow` container, which measures the speed of the Duckiedrone over the floor from the camera image. The speed goes to the hover controller, not to PX4: the supplied PX4 configuration disables optical-flow fusion.
 
 ### Rigid Transform
 
