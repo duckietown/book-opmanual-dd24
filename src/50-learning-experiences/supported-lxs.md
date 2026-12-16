@@ -29,9 +29,6 @@ Learning experiences for the Duckiedrone are hosted on GitHub. The following lea
 - Middleware: ROS 2
   - [ROS 2 LX](https://github.com/duckietown/lx-dd-middleware-ros2)
   - [ROS 2 LX - Recipe](https://github.com/duckietown/lx-dd-middleware-ros2-recipe)
-- Sensors: Camera
-  - [Camera LX - Solution](https://github.com/duckietown/lx-dd-sensors-camera-solution)
-  - [Camera LX - Recipe](https://github.com/duckietown/lx-dd-sensors-camera-recipe)
 - Project
   - [Project LX](https://github.com/duckietown/lx-dd-project)
   - [Project LX - Recipe](https://github.com/duckietown/lx-dd-project-recipe)
