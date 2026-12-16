@@ -72,9 +72,9 @@ parts:
             - file: 50-learning-experiences/supported-lxs/middlewares-and-ros2 #[LiamJr]
             - file: 50-learning-experiences/supported-lxs/containerization-with-docker-in-duckietown #[LiamJr]
             #- file: 50-learning-experiences/supported-lxs/actuators-motors #[Jatin - low priority]
-            - file: 50-learning-experiences/supported-lxs/sensors-camera #[Jatin]
-            - file: 50-learning-experiences/supported-lxs/sensors-inertial-measurement-unit-imu #[Jatin]
             - file: 50-learning-experiences/supported-lxs/sensors-time-of-flight #[Jatin]
+            - file: 50-learning-experiences/supported-lxs/sensors-inertial-measurement-unit-imu #[Jatin]
+            - file: 50-learning-experiences/supported-lxs/sensors-camera #[Jatin]
             - file: 50-learning-experiences/supported-lxs/pid-altitude-control
             #- file: 50-learning-experiences/supported-lxs/optical-flow #[Jatin]
             #- file: 50-learning-experiences/supported-lxs/pid-velocity-control #[Jatin]
