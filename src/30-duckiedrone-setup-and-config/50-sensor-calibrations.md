@@ -1,12 +1,12 @@
 ```{seo}
-:description: Learn how to calibrate the PX4 gyroscope, accelerometer, and level horizon on the Duckiedrone DD24-B with QGroundControl for stable flight.
+:description: Learn how to calibrate the PX4 gyroscope, accelerometer, and level horizon on the Duckiedrone with QGroundControl for stable flight.
 :keywords: Duckiedrone accelerometer calibration, Duckiedrone gyroscope calibration, PX4 calibration, IMU calibration, flight controller calibration, DD24 setup, QGroundControl
 ```
 
 ```{needget}
 - A base station computer with [QGroundControl installed](qgroundcontrol-installation)
 
-- A Flight Controller with the Duckiedrone parameters loaded: [](dd24-b-fc-config)
+- A Flight Controller with the Duckiedrone firmware: [](dd24-b-fc-config)
 
 - A data-capable USB-A-to-USB-C cable and any required adapter
 
@@ -18,46 +18,110 @@
 (dd24-sensor-calibration)=
 # Sensor calibration
 
-The Flight Controller estimates the attitude of the Duckiedrone from its gyroscope and accelerometer. The Duckietown parameter file deliberately contains no calibration values, because they belong to one specific board, so these sensors must be calibrated on the actual Flight Controller before the first flight.
+The Flight Controller estimates the attitude of the Duckiedrone from its gyroscope and accelerometer. The firmware contains no calibration values, because they belong to one specific board, so these sensors must be calibrated on the actual Flight Controller before the first flight.
 
 ```{danger}
 Remove the propellers before calibrating the Flight Controller.
 ```
 
-## Calibrate the sensors
+Connect QGroundControl to the Flight Controller over USB, as described in [](dd24-b-fc-config-connect). Then do the three calibrations below, in this order.
 
-1. Connect QGroundControl to the Flight Controller over USB, as described in [](dd24-b-fc-config-connect).
+(dd24-calibrate-gyroscope)=
+## 1. Gyroscope
 
-2. Open the **Sensors** section in QGroundControl.
+```{figure} ../_images/fc-setup/qgc-calibrate-gyroscope.gif
+:align: center
+:width: 100%
+:alt: Animation of the gyroscope calibration in QGroundControl, next to a Duckiedrone standing flat on a table
+:name: qgc-calibrate-gyroscope
 
-3. **Gyroscope:** start the gyroscope calibration and leave the Duckiedrone still on a level surface until it completes.
+Gyroscope calibration. The numbers match the steps below.
+```
 
-4. **Accelerometer:** start the accelerometer calibration and hold the Duckiedrone in the six different orientations requested by the on-screen prompts.
+1. Open **Sensors**, then **Gyroscope**.
 
-5. **Level Horizon:** leave the Duckiedrone still on a level surface until this completes.
+2. Click **Calibrate Gyroscope**.
 
-### Checkpoint ✅
+3. Place the Duckiedrone flat on a level table, and click **Ok**.
+
+4. Do not touch the Duckiedrone until the picture shows **Completed**.
+
+(dd24-calibrate-accelerometer)=
+## 2. Accelerometer
+
+```{figure} ../_images/fc-setup/qgc-calibrate-accelerometer.gif
+:align: center
+:width: 100%
+:alt: Animation of the accelerometer calibration in QGroundControl, next to a Duckiedrone turning to each of the six sides
+:name: qgc-calibrate-accelerometer
+
+Accelerometer calibration. The Duckiedrone on the right shows how to hold each side.
+```
+
+1. Open **Sensors**, then **Accelerometer**.
+
+2. Click **Calibrate Accelerometer**.
+
+3. Keep **No rotation** selected, and click **Ok**.
+
+4. Hold the Duckiedrone still on each of the six sides, until the picture of that side shows **Completed**. The sides can be done in any order:
+
+   - Level
+
+   - Right side down
+
+   - Left side down
+
+   - Front up
+
+   - Front down
+
+   - Upside down
+
+5. Wait for **Calibration complete**.
+
+```{note}
+The front is the side with the camera. Hold the Duckiedrone by its frame, so that it does not rest on the camera.
+```
+
+(dd24-calibrate-level-horizon)=
+## 3. Level horizon
+
+```{figure} ../_images/fc-setup/qgc-calibrate-level-horizon.gif
+:align: center
+:width: 100%
+:alt: Animation of the level horizon calibration in QGroundControl, next to a Duckiedrone standing flat on a table
+:name: qgc-calibrate-level-horizon
+
+Level horizon calibration. The numbers match the steps below.
+```
+
+1. Open **Sensors**, then **Level Horizon**.
+
+2. Click **Level Horizon**.
+
+3. Place the Duckiedrone flat on a level table, and click **Ok**.
+
+4. Do not touch the Duckiedrone until the text `calibration done: level` appears.
+
+## Checkpoint ✅
 
 To verify that the calibrations completed:
 
 ```{testexpect}
-Open the summary page of QGroundControl.
+Open the **Summary** page of QGroundControl.
 ---
-The **Sensors** section is green, as in the figure below.
+**Sensors** has a green dot, and **Gyro** and **Accelerometer** show **Ready**.
 ```
 
-```{figure} ../_images/fc-setup/qgc-summary-post-sensors.png
-:name: qgc-summary-post-sensors
-:width: 100%
+```{figure} ../_images/fc-setup/qgc-summary-calibrated.png
 :align: center
-:alt: QGroundControl summary page with the Sensors section green after calibration
+:width: 100%
+:alt: Summary page of QGroundControl with the Sensors section highlighted, with a green dot and the text Ready for the gyroscope and the accelerometer
+:name: qgc-summary-calibrated
 
-QGroundControl summary page after the sensor calibrations complete.
+**Summary** page after the three calibrations.
 ```
-
-## Recalibrating later
-
-The gyroscope and level-horizon calibrations can be repeated later without QGroundControl, with the **GYRO** and **LEVEL** buttons of the **IMU - Orientation** widget on the Dashboard: see [](dd24-dashboard-overview).
 
 ## Next step
 

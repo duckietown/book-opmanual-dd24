@@ -84,7 +84,7 @@ The default Duckiedrone mission, signed in, in **MANUAL FLIGHT** and before armi
 | 9 | **Joystick Heartbeat** | The heartbeat of the virtual joystick in the **Remote Control** widget. It reads `PUBLISHING`. |
 | 10 | **Altitude** | The altitude estimate and its reference, in meters, from the altitude node. |
 | 11 | **Time-of-Flight** | The distance measured by each Time-of-Flight sensor, in meters, one line per sensor (`Bottom`, `Front`, `Left`, `Right`, `Top`). The default Duckiedrone software runs only the `Bottom` sensor. |
-| 12 | **IMU - Orientation** | The `Roll`, `Pitch`, and `Yaw` angles of the Duckiedrone, in degrees, from the flight controller. The **GYRO** and **LEVEL** buttons start the PX4 gyroscope and level-horizon calibrations, as an alternative to [QGroundControl](dd24-sensor-calibration), and the bar next to them shows the calibration status. |
+| 12 | **IMU - Orientation** | The `Roll`, `Pitch`, and `Yaw` angles of the Duckiedrone, in degrees, from the flight controller. |
 
 The **Flight Mode**, **Arm / Disarm**, **Remote Control**, **Auto Hover**, and **Heartbeats Monitor** widgets are used to fly, and are described in detail below.
 
