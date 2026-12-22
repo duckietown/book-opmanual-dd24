@@ -1,0 +1,56 @@
+# Duckiedrone parameters of the firmware duckiedrone-dd24-px4-v1.18.0-1.0.0
+#
+# For reference only. Do not load this file: the firmware already contains these values.
+# Description of every parameter: https://docs.px4.io/v1.18/en/advanced_config/parameter_reference.html
+#
+# Vehicle-Id Component-Id Name Value Type
+
+# Frame and motors
+1	1	SYS_AUTOSTART	4001	6
+1	1	PWM_MAIN_TIM0	-3	6
+1	1	PWM_MAIN_TIM1	-3	6
+
+# Sensors
+1	1	SYS_HAS_MAG	0	6
+1	1	SYS_HAS_BARO	0	6
+1	1	SYS_HAS_GPS	0	6
+1	1	IMU_INTEG_RATE	250	6
+1	1	IMU_DGYRO_CUTOFF	20.0	9
+
+# Height
+1	1	EKF2_HGT_REF	2	6
+1	1	EKF2_RNG_CTRL	2	6
+1	1	EKF2_MIN_RNG	0.01	9
+
+# Battery
+1	1	BAT1_N_CELLS	4	6
+1	1	BAT1_V_EMPTY	3.5	9
+1	1	BAT1_CAPACITY	1000.0	9
+1	1	BAT1_V_DIV	11.0	9
+1	1	MC_BAT_SCALE_EN	1	6
+1	1	CBRK_SUPPLY_CHK	894281	6
+
+# Safety
+1	1	COM_LOW_BAT_ACT	2	6
+1	1	COM_ARM_BAT_MIN	0.2	9
+1	1	NAV_DLL_ACT	0	6
+1	1	COM_RCL_EXCEPT	4	6
+
+# Flight and communication
+1	1	MPC_THR_CURVE	2	6
+1	1	MAV_PROTO_VER	2	6
+1	1	SYS_PARAM_VER	2	6
+
+# The firmware sets these values for the variant it detects. They are comments, so that they are never loaded on the wrong variant.
+# DD24-B
+# 1	1	BAT1_A_PER_V	125.0	9
+# 1	1	PWM_MAIN_FUNC1	101	6
+# 1	1	PWM_MAIN_FUNC2	102	6
+# 1	1	PWM_MAIN_FUNC3	103	6
+# 1	1	PWM_MAIN_FUNC4	104	6
+# DD24-C
+# 1	1	BAT1_A_PER_V	55.56	9
+# 1	1	PWM_MAIN_FUNC1	103	6
+# 1	1	PWM_MAIN_FUNC2	104	6
+# 1	1	PWM_MAIN_FUNC3	101	6
+# 1	1	PWM_MAIN_FUNC4	102	6

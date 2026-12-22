@@ -1,35 +1,58 @@
 ```{seo}
-:description: Instructions to initialize the Flight Controller on the Duckiedrone DD24-B by flashing the PX4 bootloader and firmware.
-:keywords: Duckiedrone, Duckietown, autonomous drone, uav, flight controller, initialization, PX4, dfu-util, mamba-f405-mk2
+:description: Instructions to initialize the Flight Controller of the Duckiedrone DD24-B and DD24-C by installing PX4 with QGroundControl.
+:keywords: Duckiedrone, Duckietown, autonomous drone, uav, flight controller, initialization, PX4, QGroundControl, bootloader, dfu-util
 ```
 
 ```{needget}
 - A base station computer running Linux (Ubuntu) or macOS
 
-- "Mamba" (DD24-B) Flight Controller
+- A Duckiedrone Flight Controller: Mamba F405 MK2 V2 (DD24-B) or K320 F405 V2 (DD24-C)
 
 - A data-capable USB-A-to-USB-C cable
 ---
-- A "Mamba" Flight Controller running PX4
+- A Flight Controller running the Duckiedrone version of PX4
 ```
 
 (dd24-fc-init)=
 # Initializing the Flight Controller
 
-To make the flashing process as deterministic as possible, it is performed entirely from the command line with [`dfu-util`](https://dfu-util.sourceforge.net/). In this way the procedure is fully scriptable and does not depend on internal mechanics of a graphical flasher.
+This page describes how to install PX4 on the Flight Controller. PX4 replaces Betaflight, the firmware that was used in [](dd24-esc-init) to set up the ESCs.
 
-```{note}
-The flashing is a two-stage process:
-
-1. **Flash the PX4 bootloader** (the [`omnibusf4sd_bl`](https://github.com/PX4/PX4-Bootloader) bootloader, which is the canonical bootloader for STM32F405-based boards using PX4 board ID `42`, including the Diatone Mamba F405 MK2 V2).
-
-2. **Flash the PX4 firmware** built for the `mamba-f405-mk2` target on top of the bootloader.
-
-Both stages are performed via `dfu-util` while the Flight Controller is in STM32 DFU mode.
+```{danger}
+Before beginning, **remove the propellers** and **disconnect the battery from the PDB**.
 ```
 
-(fc-init-dfu-util)=
-## 1. Install `dfu-util`
+(qgroundcontrol-installation)=
+## 1. Install QGroundControl
+
+QGroundControl is the desktop application that installs, checks, and calibrates PX4.
+
+- Go to the [QGroundControl website](https://qgroundcontrol.com/) and download it for the operating system of the base station.
+
+- **macOS**: open the `.dmg` file and drag the QGroundControl icon into the Applications folder.
+
+- **Linux**: follow the instructions on the QGroundControl download page. They also give the current user access to the USB port.
+
+(fc-init-bootloader)=
+## 2. Flash the bootloader (only if needed)
+
+```{note}
+Proceed only if the bootloader is needed:
+
+- **The Flight Controller already runs PX4:** the bootloader is already there. Skip to [](fc-init-flash-px4).
+
+- **The Flight Controller is new, or runs Betaflight:** the bootloader is needed. Open the steps below.
+```
+
+::::::::{admonition} Bootloader flashing steps
+:class: dropdown
+
+:::::::{div}
+
+The bootloader is a small program that lets QGroundControl install PX4 over USB. It is installed only once, with a command-line tool called [`dfu-util`](https://dfu-util.sourceforge.net/).
+
+```{rubric} A. Install dfu-util
+```
 
 Install `dfu-util` on the base station. Pick the tab matching its operating system.
 
@@ -71,10 +94,11 @@ macOS does not need udev rules: `dfu-util` accesses USB devices directly via IOK
 ::::
 :::::
 
-### Checkpoint ✅
+```{rubric} Checkpoint ✅
+```
 
 ````{testexpect}
-Use `dfu-util` version `>= 0.9`. Older versions may silently truncate writes on STM32F4 targets. The Homebrew formula ships `0.11`, which is the version the procedure has been validated on. Check the installed version with:
+Check the installed version. It must be `0.9` or later, because older versions can write incomplete files. This procedure was tested with `0.11`.
 
 ```shell
 dfu-util --version
@@ -90,16 +114,18 @@ Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
 ```
 ````
 
-(fc-init-dfu-mode-boot)=
-## 2. Boot the Flight Controller in DFU mode
+```{rubric} B. Boot the Flight Controller in DFU mode
+```
 
-- Disconnect the LiPo battery if it is connected, and unplug the USB cable from the base station.
+DFU mode is the mode in which the Flight Controller accepts a bootloader over USB.
+
+- Unplug the USB cable of the Flight Controller.
 
 ```{note}
 On a fully assembled Duckiedrone, the Flight Controller USB cable is plugged into the Raspberry Pi. Unplug it at the Raspberry Pi end and use it to connect the Flight Controller to the base station.
 ```
 
-- Connect the Flight Controller to the base station with the USB-A cable while keeping the **BOOT** button on the side of the Flight Controller pressed.
+- Press and hold the **BOOT** button on the Flight Controller, and connect the USB cable to the base station.
 
 ```{figure} ../_images/fc-setup/mamba-boot-button.png
 :align: center
@@ -107,18 +133,18 @@ On a fully assembled Duckiedrone, the Flight Controller USB cable is plugged int
 :alt: Mamba Flight Controller BOOT button location
 :name: mamba-boot-button
 
-Mamba DD24-B Flight Controller BOOT button location.
+BOOT button on the Mamba F405 MK2 V2 (DD24-B).
 ```
 
 - After a couple of seconds, release the BOOT button.
 
-- Verify that the board is enumerated as an STM32 DFU device:
+- Check that the base station finds the Flight Controller:
 
 ```bash
 dfu-util -l
 ```
 
-The output lists one or more interfaces with the vendor/product ID `0483:df11` ("STMicroelectronics STM Device in DFU Mode"), as in the following image:
+The output contains one or more lines with `0483:df11`, as in the following image:
 
 ```{figure} ../_images/fc-setup/dfu-util-devices-list.png
 :align: center
@@ -128,10 +154,10 @@ The output lists one or more interfaces with the vendor/product ID `0483:df11` (
 Output of `dfu-util -l` with the Flight Controller in DFU mode.
 ```
 
-(fc-init-flash-px4-bootloader)=
-## 3. Flash the PX4 bootloader
+```{rubric} C. Write the bootloader
+```
 
-Download the prebuilt `omnibusf4sd_bl` bootloader hex shipped with the PX4 user guide and convert it to a raw binary that `dfu-util` can flash. The conversion needs `arm-none-eabi-objcopy` from the ARM bare-metal toolchain:
+Download the bootloader and convert it to the `.bin` format that `dfu-util` needs:
 
 :::::{tab-set}
 
@@ -163,15 +189,15 @@ If the PX4 dev toolchain is already installed via `brew tap PX4/px4 && brew inst
 
 :::::
 
-````{admonition} Bootloader hash URL 404s?
+````{admonition} The bootloader download link does not work
 :class: dropdown
 
-The bootloader hash suffix `d52b70cb39` is tracked in the PX4 user guide; if the URL above 404s, re-resolve it from
-[the PX4 bootloader-from-Betaflight page](https://docs.px4.io/main/en/advanced_config/bootloader_update_from_betaflight.html).
+Find the current link to the `omnibusf4sd_bl` file on
+[this page of the PX4 documentation](https://docs.px4.io/main/en/advanced_config/bootloader_update_from_betaflight.html).
 The bootloader can also be built from source with `make omnibusf4sd_bl` from a clone of [`PX4/PX4-Bootloader`](https://github.com/PX4/PX4-Bootloader).
 ````
 
-With the Flight Controller still in DFU mode, flash the bootloader to address `0x08000000`:
+With the Flight Controller still in DFU mode, write the bootloader:
 
 ```bash
 dfu-util -a 0 --dfuse-address 0x08000000:leave -d 0483:df11 -D omnibusf4sd_bl.bin
@@ -180,13 +206,13 @@ dfu-util -a 0 --dfuse-address 0x08000000:leave -d 0483:df11 -D omnibusf4sd_bl.bi
 ````{admonition} Explanation of the dfu-util command
 :class: dropdown
 
-- `-a 0`: selects the first DFU alternate setting (the internal flash).
+- `-a 0`: selects the internal memory of the Flight Controller.
 
-- `--dfuse-address 0x08000000:leave`: writes to the start of flash and reboots the board into the freshly written image after the write completes.
+- `--dfuse-address 0x08000000:leave`: writes to the start of the memory, then reboots the Flight Controller.
 
-- `-d 0483:df11`: matches the STM32 ROM DFU device.
+- `-d 0483:df11`: selects the Flight Controller in DFU mode.
 
-- `-D omnibusf4sd_bl.bin`: the file to flash.
+- `-D omnibusf4sd_bl.bin`: the file to write.
 ````
 
 ````{admonition} Successful bootloader flashing output (macOS)
@@ -231,7 +257,7 @@ Transitioning to dfuMANIFEST state
 :class: dropdown
 
 ```
-jatinvira@ultron:~$ dfu-util -a 0 --dfuse-address 0x08000000:leave -d 0483:df11 -D omnibusf4sd_bl.bin
+user@ubuntu:~$ dfu-util -a 0 --dfuse-address 0x08000000:leave -d 0483:df11 -D omnibusf4sd_bl.bin
 dfu-util 0.11
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
@@ -265,7 +291,7 @@ Transitioning to dfuMANIFEST state
 ```
 ````
 
-After the flash completes (this takes a few seconds), the board will reboot. It will now enumerate as a **PX4 bootloader** device under the `26AC` USB vendor ID (e.g., `26AC:0011`). Verify that it has come back up:
+After a few seconds the Flight Controller reboots and runs the bootloader. Check that the base station finds it:
 
 :::::{tab-set}
 
@@ -289,7 +315,7 @@ Example successful `lsusb` output on Ubuntu.
 
 ::::{tab-item} macOS
 
-`lsusb` is not shipped with macOS. Use the built-in tools to enumerate USB and serial devices:
+`lsusb` is not shipped with macOS. Use these built-in tools instead:
 
 ```bash
 system_profiler SPUSBDataType | grep -A 3 -E "PX4|26AC"
@@ -297,7 +323,7 @@ ls /dev/tty.usbmodem*         # PX4 bootloader appears as e.g. /dev/tty.usbmodem
 ```
 
 ```{note}
-macOS does **not** populate `/dev/serial/by-id/`. The board is exposed only as `/dev/tty.usbmodem*` (and a matching `/dev/cu.usbmodem*`). It can take 1–2 seconds for the node to appear after the board reboots out of DFU.
+macOS does **not** populate `/dev/serial/by-id/`. The Flight Controller appears only as `/dev/tty.usbmodem*` and `/dev/cu.usbmodem*`. It can take a few seconds to appear.
 ```
 
 ```{todo}
@@ -308,123 +334,107 @@ DTSW-8047: PX4 bootloader installer - `lsusb` approach does not work on macOS
 
 :::::
 
+:::::::
+
+::::::::
+
 (fc-init-flash-px4)=
-## 4. Flash the PX4 firmware
+## 3. Flash the PX4 firmware
 
-Download the PX4 firmware binary for the `mamba-f405-mk2` target:
+QGroundControl writes the Duckiedrone version of PX4 to the Flight Controller. This takes a few minutes.
 
-```bash
-curl -L -O https://github.com/duckietown/PX4-Autopilot/releases/download/dd24-mamba-f405-mk2-v1.15.4-1/diatone_mamba-f405-mk2_default.bin
+### Before starting
+
+::::{grid} 1 1 3 3
+:gutter: 3
+
+:::{grid-item-card} {octicon}`download;1.5em` Download
+:text-align: center
+
+<p style="text-align: center">The same file for the DD24&#8209;B and the DD24&#8209;C.</p>
+
++++
+```{button-link} https://github.com/duckietown/PX4-Autopilot/releases/download/duckiedrone-dd24-px4-v1.18.0-1.0.0/duckiedrone-dd24-px4-v1.18.0-1.0.0.px4
+:color: primary
+:expand:
+
+PX4 v1.18.0-1.0.0
+```
+:::
+
+:::{grid-item-card} {octicon}`plug;1.5em` Connect
+:text-align: center
+
+<p style="text-align: center">Connect the Flight Controller to the base station with its USB cable. On an assembled Duckiedrone, unplug this cable from the Raspberry Pi first.</p>
+:::
+
+:::{grid-item-card} {octicon}`device-desktop;1.5em` Open
+:text-align: center
+
+<p style="text-align: center">Open QGroundControl on the base station.</p>
+:::
+
+::::
+
+### Flashing steps
+
+The animation shows the whole process. The numbers match the table below.
+
+```{figure} ../_images/fc-setup/qgc-install-px4.gif
+:align: center
+:width: 100%
+:alt: Animation of the eight steps to flash the PX4 firmware with QGroundControl, with the button of each step highlighted
+:name: qgc-install-px4
+
+Flashing the PX4 firmware with QGroundControl 5.1.5. Other versions can look slightly different.
 ```
 
-````{admonition} Which firmware build to use
-:class: dropdown
+```{list-table}
+:header-rows: 1
+:widths: 10 40 50
+:width: 100%
 
-Use **`dd24-mamba-f405-mk2-v1.15.4-1`** for the Duckiedrone DD24-B: this is the build on which the shipped `duckiedrone-px4-v4.params` file is known to load and save cleanly. The Mamba F405 MK2 V2 hardware variant ships **without** an on-board barometer or magnetometer; the param file restores `SYS_HAS_BARO=0`, `SYS_HAS_MAG=0`, `SYS_HAS_GPS=0`, and `CBRK_SUPPLY_CHK=894281` so preflight does not flag the missing sensors.
-
-A newer `dd24-mamba-f405-mk2-v1.16.1-2` build also exists (with baro/mag drivers stripped at compile time) but currently has an unbisected param-related boot regression. Avoid it for now.
-````
-
-1. Put the Flight Controller back into DFU mode: disconnect it, hold the BOOT button, and reconnect it.
-
-2. Confirm that it shows up again in `dfu-util -l`.
-
-3. Flash the firmware to the application offset `0x08008000`:
-
-   ```bash
-   dfu-util -a 0 --dfuse-address 0x08008000:leave -d 0483:df11 -D diatone_mamba-f405-mk2_default.bin
-   ```
-
-````{admonition} Successful PX4 firmware flashing output (macOS)
-:class: dropdown
-
-```
-user@MacBook-Pro-2 ~ % dfu-util -a 0 --dfuse-address 0x08008000:leave -d 0483:df11 -D diatone_mamba-f405-mk2_default.bin
-dfu-util 0.11
-
-Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2021 Tormod Volden and Stefan Schmidt
-This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
-
-dfu-util: Warning: Invalid DFU suffix signature
-dfu-util: A valid DFU suffix will be required in a future dfu-util release
-Opening DFU capable USB device...
-Device ID 0483:df11
-Device DFU version 011a
-Claiming USB DFU Interface...
-Setting Alternate Interface #0 ...
-Determining device status...
-DFU state(10) = dfuERROR, status(10) = Device's firmware is corrupt. It cannot return to run-time (non-DFU) operations
-Clearing status
-Determining device status...
-DFU state(2) = dfuIDLE, status(0) = No error condition is present
-DFU mode device DFU version 011a
-Device returned transfer size 2048
-DfuSe interface name: "Internal Flash  "
-Downloading element to address = 0x08008000, size = 968296
-Erase           [=========================] 100%       968296 bytes
-Erase    done.
-Download        [=========================] 100%       968296 bytes
-Download done.
-File downloaded successfully
-Submitting leave request...
-Transitioning to dfuMANIFEST state
-```
-````
-
-````{admonition} Successful PX4 firmware flashing output (Ubuntu)
-:class: dropdown
-
-```
-jatinvira@ultron:~$ dfu-util -a 0 --dfuse-address 0x08008000:leave -d 0483:df11 -D diatone_mamba-f405-mk2_default.bin
-dfu-util 0.11
-
-Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2021 Tormod Volden and Stefan Schmidt
-This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
-
-dfu-util: Warning: Invalid DFU suffix signature
-dfu-util: A valid DFU suffix will be required in a future dfu-util release
-Opening DFU capable USB device...
-Device ID 0483:df11
-Device DFU version 011a
-Claiming USB DFU Interface...
-Setting Alternate Interface #0 ...
-Determining device status...
-DFU state(10) = dfuERROR, status(10) = Device's firmware is corrupt. It cannot return to run-time (non-DFU) operations
-Clearing status
-Determining device status...
-DFU state(2) = dfuIDLE, status(0) = No error condition is present
-DFU mode device DFU version 011a
-Device returned transfer size 2048
-DfuSe interface name: "Internal Flash  "
-Downloading element to address = 0x08008000, size = 968296
-Erase           [=========================] 100%       968296 bytes
-Erase    done.
-Download        [=========================] 100%       968296 bytes
-Download done.
-File downloaded successfully
-Submitting leave request...
-Transitioning to dfuMANIFEST state
-```
-````
-
-```{important}
-The PX4 firmware is loaded **at offset `0x08008000`**, not at `0x08000000`. The first 32 KiB of flash is reserved for the bootloader written in step 3. Writing the firmware to `0x08000000` would overwrite the bootloader.
+* - Step
+  - Action
+  - Details
+* - **1**
+  - Open the **Firmware** page
+  - Click the QGroundControl icon in the top-left corner, then **Vehicle Configuration**.
+* - **2**
+  - Click **Flash**
+  - The Flight Controller is in the list as `DiatoneMambaF405 MK2`. With only the bootloader installed, it can be `PX4 OmnibusF4SD`.
+* - **3**
+  - Unplug the USB cable, then plug it back in
+  - The **Firmware Setup** window opens.
+* - **4**
+  - Select **Advanced settings**
+  - Keep **PX4 Pro** selected.
+* - **5**
+  - Choose **Custom firmware file...**
+  - It is the last option of the drop-down menu.
+* - **6**
+  - Click **Ok**
+  - The file window opens.
+* - **7**
+  - Select the file, then click **Open**
+  - This is the downloaded `.px4` file.
+* - **8**
+  - Wait for **Upgrade complete**
+  - Keep the USB cable connected until then.
 ```
 
-After the flash completes, the board reboots and runs PX4. The boot sequence is: STM32 reset → PX4 bootloader at `0x08000000` → PX4 firmware at `0x08008000`.
+```{attention}
+Do not leave the drop-down menu on **Standard Version (stable)**. That is the general version of PX4, without the Duckiedrone settings.
+```
 
-Next, continue to [](dd24-b-fc-config) to load the Duckiedrone parameters.
+The Flight Controller restarts by itself and runs PX4. Continue to [](dd24-b-fc-config).
 
 ## Troubleshooting
 
 ```{trouble}
 `dfu-util` shows no devices.
 ---
-The Flight Controller has not entered DFU mode. Disconnect USB, hold the BOOT button while reconnecting, then run `dfu-util -l` again. On Linux, also confirm there is no kernel driver claiming the device (e.g., `ModemManager`) by checking `dmesg` after plug-in. On macOS, run `system_profiler SPUSBDataType | grep -i stm` and confirm the board enumerates as `STM32 BOOTLOADER` — if it does not, the BOOT button was released too early.
+The Flight Controller has not entered DFU mode. Disconnect USB, hold the BOOT button while reconnecting, then run `dfu-util -l` again. On Linux, also confirm there is no kernel driver claiming the device (e.g., `ModemManager`) by checking `dmesg` after plug-in. On macOS, run `system_profiler SPUSBDataType | grep -i stm` and confirm that the board appears as `STM32 BOOTLOADER`. If it does not, the BOOT button was released too early.
 ```
 
 ```{trouble}
@@ -434,9 +444,9 @@ Another process is holding the USB interface. The usual culprit is a previous `d
 ```
 
 ```{trouble}
-After flashing, the board does not enumerate as a PX4 bootloader.
+QGroundControl does not find the Flight Controller, or keeps waiting for it after **Flash** is clicked.
 ---
-The most common cause is that the firmware was flashed to `0x08000000` instead of `0x08008000`, overwriting the bootloader. Re-enter DFU mode and re-run step 3 to restore the bootloader, then re-run step 4 with the correct address.
+Unplug the USB cable and plug it back in, without pressing the BOOT button. If nothing changes, the bootloader is missing: follow [](fc-init-bootloader).
 ```
 
 ```{trouble}
