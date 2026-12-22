@@ -1,35 +1,44 @@
 ```{seo}
 :description: Learn how to initialize and configure the Duckiedrone Flight Controller for the first time.
-:keywords: Duckiedrone, Duckietown, autonomous drone, uav, flight controller, initialization, PX4, dfu-util, mamba-f405-mk2
+:keywords: Duckiedrone, Duckietown, autonomous drone, uav, flight controller, initialization, PX4, QGroundControl
 ```
 
 ```{needget}
 - A base station computer running Linux (Ubuntu) or macOS
 
-- "Mamba" (DD24-B) Flight Controller
+- A Duckiedrone Flight Controller: Mamba F405 MK2 V2 (DD24-B) or K320 F405 V2 (DD24-C)
 
 - A data-capable USB cable and any required adapter to connect the base station to the Flight Controller's USB-C port
 
 - ESCs already flashed with Bluejay
 ---
-- A "Mamba" Flight Controller running PX4 with the Duckietown parameters loaded
+- A Flight Controller running the Duckiedrone version of PX4
 ```
 
 (dd24-fc-setup)=
 # Setting up the Flight Controller
 
-The Flight Controller handles safety-critical low-level behaviors, such as attitude stabilization. Correct Flight Controller setup is essential for safe flight.
+The Flight Controller keeps the Duckiedrone stable in the air: it measures how the Duckiedrone moves and adjusts the speed of the four motors.
 
-The Duckiedrone DD24-B runs the [PX4 Autopilot](https://px4.io/) firmware, an open-source flight-control software platform, built for the `mamba-f405-mk2` target.
+The Duckiedrone uses an open-source autopilot called [PX4](https://px4.io/). At this point the Flight Controller still runs Betaflight, which was needed to set up the ESCs. The next pages replace it with PX4.
+
+The steps are the same for the DD24-B and the DD24-C.
 
 ```{attention}
-Flashing the Flight Controller in [](dd24-fc-init) runs directly on a Linux (Ubuntu) or macOS base station, not inside a Duckietown Workspace, because the flashing tools need direct access to the USB port. Windows is not supported for this step.
+Follow these pages on the base station itself, not inside a Duckietown Workspace, because the tools need direct access to the USB port.
 ```
 
-(dd24-fc-setup-steps)=
 ## Flight Controller setup steps
 
-For a new or re-flashed Flight Controller, first follow [](dd24-fc-init), then [](dd24-b-fc-config). Sensor calibration comes later, once the Duckiedrone is fully assembled. Repeat either procedure only when the firmware or parameter set is intentionally reinstalled.
+1. Flash the PX4 firmware: [](dd24-fc-init).
+
+2. Check that it works: [](dd24-b-fc-config).
+
+3. Once the Duckiedrone is fully assembled, calibrate the sensors: [](dd24-sensor-calibration).
+
+4. Check the motors: [](dd24-motor-configuration).
+
+Repeat these steps every time PX4 is installed again.
 
 ```{tableofcontents}
 ```

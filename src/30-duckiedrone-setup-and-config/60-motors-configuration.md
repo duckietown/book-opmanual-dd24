@@ -1,12 +1,12 @@
 ```{seo}
-:description: Configure the motor order and spinning direction of a Duckiedrone DD24-B in QGroundControl, and reverse motors with PX4 DShot.
-:keywords: Duckiedrone, DD24, motor order, motor direction, spin direction, QGroundControl, PX4, DShot, Bluejay, Mamba F405 MK2 V2
+:description: Configure the motor order and spinning direction of the Duckiedrone in QGroundControl, and reverse a motor that turns the wrong way.
+:keywords: Duckiedrone, DD24, motor order, motor direction, spin direction, QGroundControl, PX4, DShot, Bluejay, Mamba F405 MK2 V2, K320 F405 V2
 ```
 
 ```{needget}
 - A base station computer with [QGroundControl installed](qgroundcontrol-installation)
 
-- An initialized Flight Controller running PX4 with the parameters already loaded
+- An initialized Flight Controller running PX4: [](dd24-b-fc-config)
 
 - ESCs already flashed with Bluejay
 
@@ -18,7 +18,7 @@
 (dd24-motor-configuration)=
 # Motor configuration
 
-The Flight Controller needs the motor order and spin direction to match the configured quad-X layout. If either is wrong, the Duckiedrone will not fly and may flip over the instant it leaves the ground. Work through this page slowly.
+The Flight Controller expects each motor at a specific corner of the Duckiedrone, turning in a specific direction. If either is wrong, the Duckiedrone will not fly and may flip over the instant it leaves the ground. Work through this page slowly.
 
 ```{danger}
 Keep the propellers off the entire time while following instructions on this page.
@@ -30,133 +30,105 @@ Make sure the battery is charged, and connect it to the Duckiedrone, since the m
 
 ## 1. Connect the Flight Controller to the base station
 
-Connect the Flight Controller to the base station with the data-capable USB-A-to-USB-C cable. An extension or an adapter may be needed, depending on the setup.
-
-Then, on the base station open QGroundControl. After a few seconds it will automatically detect the vehicle, as described in the [Flight Controller connection procedure](dd24-b-fc-config-connect). Wait until the top toolbar shows the vehicle as connected before proceeding.
+Connect the Flight Controller to QGroundControl over USB, as described in [](dd24-b-fc-config-connect).
 
 (dd24-motor-order)=
 ## 2. Motor order
 
-Open the **Actuators** page from the left sidebar in QGroundControl. This page is where PX4 maps each physical motor on the frame to an output on the Flight Controller.
+Each motor has a number, a corner, and a direction. The front is the side with the camera, and the arrow in the diagram of QGroundControl points to it.
 
-```{figure} ../_images/motors-esc/qGC-actuators-1.jpg
+```{figure} ../_images/motors-esc/dd24-motor-directions.gif
 :align: center
-:width: 80%
-:alt: QGroundControl actuators page showing the Duckiedrone DD24-B motor configuration
-:name: qGC-actuators-1
+:width: 100%
+:alt: Duckiedrone seen from above without propellers. Motor 1, front right, black nut, and motor 2, rear left, black nut, turn counter-clockwise. Motor 3, front left, red nut, and motor 4, rear right, red nut, turn clockwise.
+:name: dd24-motor-directions
 
-QGroundControl Actuators page showing motor numbering, positions, spin configuration, and ESC communication protocol.
+The four motors of the Duckiedrone, seen from above.
 ```
 
-PX4 has a fixed idea of where each motor belongs on a quadcopter. When it refers to Motor 1, ..., 4, it means a specific corner of the frame. The Duckiedrone DD24-B frame is a "quad X", and the numbering PX4 expects is:
+The **Actuators** page of QGroundControl connects each motor number to a real motor. The letters in this picture are used in the steps below:
 
-1. Motor 1 is at the front right.
-
-2. Motor 2 is at the rear left.
-
-3. Motor 3 is at the front left.
-
-4. Motor 4 is at the rear right.
-
-The front is the direction the Duckiedrone flies forward. It aligns with the arrow in the QGroundControl diagram and with the direction of the camera and duckie on the Duckiedrone.
-
-```{figure} ../_images/motors-esc/dd24-top-view.jpg
+```{figure} ../_images/motors-esc/qgc-actuators-marked.png
 :align: center
-:width: 80%
-:alt: Motor configuration on a Duckiedrone DD24-B
-:name: dd24-top-view-motors
+:width: 100%
+:alt: QGroundControl Actuators page with five marked areas. A is the Actuators entry in the sidebar, B the Identify and Assign Motors button, C the switch that enables the sliders, D the four motor sliders, and E the two Set Spin Direction buttons.
+:name: qgc-actuators-marked
 
-Motor configuration on the Duckiedrone.
+**Actuators** page of QGroundControl.
 ```
 
-**Identify and label each motor.** QGroundControl has a guided routine for this. On the **Actuators** page, start the motor identification routine. It spins one motor at a time and asks which motor spun. QGroundControl then reassigns the outputs to match the selected order.
+To set the motor order:
 
-```{figure} ../_images/motors-esc/dd24-qGC-motor-auto-id.jpg
-:align: center
-:width: 60%
-:alt: QGroundControl motor identification and assignment automatic procedure instructions popup
-:name: dd24-qGC-motor-auto-id
+1. Open the **Actuators** page (**A**).
 
-QGroundControl automatic motor-identification procedure.
-```
+2. Click **Identify & Assign Motors** (**B**). This message appears:
 
-```{note}
-The motors will spin only if the Duckiedrone battery is plugged in.
-```
+   ```{image} ../_images/motors-esc/qgc-identify-motors.png
+   :align: center
+   :width: 60%
+   :alt: Motor Order Identification and Assignment message of QGroundControl with the Yes button highlighted
+   ```
+
+3. Check that the propellers are removed, and click **Yes**. One motor spins for half a second.
+
+4. In the diagram of QGroundControl, click the motor at the corner that just spun. The next motor then spins.
+
+   - To see the same motor spin again, click **Spin Motor Again**.
+   - After a wrong click, click **Abort** and start again from step 2. The motor order has not changed yet.
+
+5. Continue until all four motors are done. QGroundControl then assigns the motors in the selected order.
 
 ## 3. Motor spin direction
 
-Once every motor is on the correct number, check which way each one turns. On the Duckiedrone, the "props-in" motor layout expects:
+Once every motor has the correct number, check the direction in which each one turns:
 
-1. Motor 1: front right, black nut, spins counter-clockwise.
+1. Turn on the switch **Propellers are removed - Enable sliders** (**C**).
 
-2. Motor 2: rear left, black nut, spins counter-clockwise.
+2. Move the slider of **Motor 1** (**D**) up a little, and compare the direction of the motor with [the picture of the four motors](dd24-motor-directions). Then move the slider back down.
 
-3. Motor 3: front left, red nut, turns clockwise.
+3. Repeat for the other three motors, and make a note of any motor that turns the wrong way.
 
-4. Motor 4: rear right, red nut, turns clockwise.
+If all four motors turn the right way, continue to the [checkpoint](dd24-motor-checkpoint).
 
-Spin each motor from the **Actuators** page and compare its direction against the list above. Make a note of any motor that turns the wrong way.
+### Reverse a motor
 
 ```{warning}
-Before reversing a motor, compare its nut color with the list above. A motor whose nut color does not match its corner was mounted on the wrong arm. Do not reverse it: its propeller nut would then unscrew in flight. Fix the assembly instead, by following [](duckiedrone-dd24-b-assembly-instructions).
+Before reversing a motor, compare the color of its nut with [the picture of the four motors](dd24-motor-directions). A motor with the wrong nut color was mounted on the wrong arm. Do not reverse it: its propeller nut would then unscrew in flight. Fix the assembly instead, by following [](duckiedrone-dd24-b-assembly-instructions).
 ```
 
-```{note}
-The **Set Spin Direction** controls appear after DShot is selected and the motors are assigned. This procedure assumes the Bluejay-flashed ESCs from [Initializing the ESCs](dd24-esc-init).
-```
+1. Turn off the switch (**C**). The **Set Spin Direction** buttons work only while it is off.
 
-To reverse a motor, send a PX4 DShot command to its ESC:
+2. Click **Set Spin Direction 2** (**E**) and select the motor.
 
-1. Open the terminal inside QGroundControl by going to **Analyze Tools** and then **MAVLink Console**. This opens the PX4 shell.
+3. Turn the switch on again and spin the motor. If it still turns the wrong way, repeat with **Set Spin Direction 1**. QGroundControl cannot show the current direction, so both may have to be tried.
 
-   ```{figure} ../_images/motors-esc/qGC-mavlink-console.jpg
-   :align: center
-   :width: 80%
-   :alt: QGroundControl MAVLink Console
-   :name: qGC-mavlink-console
-
-   QGroundControl MAVLink Console.
-   ```
-
-2. In the shell, reverse the motor by its number. For example, to reverse Motor 3:
-
-   ```sh
-   dshot reverse -m 3
-   ```
-
-3. Go back to the **Actuators** page and spin that motor again to confirm that it now turns the right way.
-
-4. When the direction is correct, save it so that it survives a reboot:
-
-   ```sh
-   dshot save -m 3
-   ```
-
-5. Disconnect and reconnect the battery to power cycle the ESC. Once it comes back the new direction is locked in.
+4. Disconnect and reconnect the battery, then spin the motor once more to check that the new direction was saved.
 
 Repeat these steps for every motor that was turning the wrong way.
 
-### Checkpoint ✅
+(dd24-motor-checkpoint)=
+## Checkpoint ✅
 
 To verify the motor order and the spin directions:
 
 ```{testexpect}
 With the propellers off and the battery connected, spin each of the four motors from the **Actuators** page.
 ---
-Each motor spins at the corner listed in [](dd24-motor-order), in the direction listed above for its nut color.
+Each motor spins at the corner and in the direction shown in [the picture of the four motors](dd24-motor-directions).
 ```
 
 ## Next step
 
-Disconnect the battery. The Duckiedrone setup and configuration is now complete: continue to [](dd24-environment-setup).
+Disconnect the battery. Then unplug the USB cable of the Flight Controller from the base station, and plug it back into the Raspberry Pi.
+
+The Duckiedrone setup and configuration is now complete: continue to [](dd24-environment-setup).
 
 ## Troubleshooting
 
 ```{trouble}
 The motor identification popup does not appear.
 ---
-Assign the motors by hand. Turn on the switch that enables the motor sliders on the **Actuators** page, then move one slider by a small amount and watch which motor on the frame spins. Note the corner that moved, then assign that output to the corresponding motor function in the interface. Repeat for all four motors until every number lines up with the real position on the frame.
+Assign the motors by hand. Turn on the switch that enables the motor sliders on the **Actuators** page, then move one slider by a small amount and watch which motor on the frame spins. Note the corner that moved. Then turn the switch off, because the outputs can be changed only while it is off, and assign that output to the corresponding motor function in the interface. Repeat for all four motors until every number lines up with the real position on the frame.
 
 Move the sliders only a little and keep the propellers off. Just enough movement to see which motor turns is needed.
 ```

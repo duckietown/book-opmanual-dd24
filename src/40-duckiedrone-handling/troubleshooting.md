@@ -269,7 +269,7 @@ If the widget reads `ARMED` but the motors are silent:
 
 3. With the battery unplugged, inspect the connector between the Flight Controller and the PDB, and all the motor leads.
 
-4. Connect QGroundControl as described in [](qgroundcontrol-connection), and check that the ESC protocol matches the supplied Duckiedrone parameter file, as described in [](dd24-b-fc-config).
+4. Connect QGroundControl as described in [](qgroundcontrol-connection), and check on the **Actuators** page that the ESC protocol is `DShot600`.
 
 5. On the **Actuators** page, spin each motor individually. Motor 1 is the front-right motor, seen from above with the camera facing forward. See [](dd24-motor-configuration) for the full motor order.
 
@@ -323,7 +323,7 @@ Unplug the battery and inspect the Duckiedrone:
 
 - Repeat the sensor calibrations as described in [](dd24-sensor-calibration).
 
-If the issue persists, load the `duckiedrone-px4-v4.params` file again as described in [](dd24-b-fc-config). Do not change individual controller parameters: see [](dd24-fc-tuning). In `STABILIZED` mode the Duckiedrone does not hold its position, so some drift is expected and is corrected with the keyboard.
+Do not change the PID gains, the parameters that set how strongly the Flight Controller corrects the attitude: see [](dd24-fc-tuning). In `STABILIZED` mode the Duckiedrone does not hold its position, so some drift is expected and is corrected with the keyboard.
 ```
 
 (dd24-troubleshooting-setup)=
@@ -372,23 +372,23 @@ The board booted into its regular firmware instead of the bootloader.
 
 3. If the board still does not show up, try a different USB cable or port. Some cables are power-only and cannot carry data.
 
-See [](fc-init-dfu-mode-boot).
+See [](fc-init-bootloader).
 ```
 
 ```{trouble}
-After flashing PX4, the Flight Controller does not enumerate as a PX4 bootloader.
+QGroundControl does not find the Flight Controller when installing PX4.
 ---
-The most common cause is that the firmware was flashed to `0x08000000` instead of `0x08008000`, which overwrites the bootloader. Boot the Flight Controller in DFU mode again, flash the bootloader as described in [](fc-init-flash-px4-bootloader), then flash the firmware at the correct address as described in [](fc-init-flash-px4).
+Unplug the USB cable and plug it back in, without pressing the BOOT button. If nothing changes, the bootloader is missing: follow [](fc-init-bootloader), then [](fc-init-flash-px4).
 ```
 
 ```{trouble}
-QGroundControl reports that a parameter failed to load.
+The Flight Controller beeps 6 times every 10 seconds.
 ---
-The `duckiedrone-px4-v4.params` file loads cleanly in a single pass. A parameter that fails to load means that the Flight Controller runs the wrong firmware build, or that an outdated parameter file was used. Flash the firmware build named in [](fc-init-flash-px4), then load `duckiedrone-px4-v4.params` again as described in [](dd24-b-fc-config).
+The software on the Raspberry Pi is older than the firmware. Update it as described in [](dd24-environment-setup).
 ```
 
 ```{trouble}
 The motor identification popup does not appear in QGroundControl.
 ---
-Assign the motors by hand. With the propellers removed, turn on the switch that enables the motor sliders on the **Actuators** page, move one slider by a small amount, and watch which motor spins. Assign that output to the matching motor function, and repeat for all four motors. See [](dd24-motor-order).
+Assign the motors by hand. With the propellers removed, turn on the switch that enables the motor sliders on the **Actuators** page, move one slider by a small amount, and watch which motor spins. Then turn the switch off, because the outputs can be changed only while it is off, and assign that output to the matching motor function. Repeat for all four motors. See [](dd24-motor-order).
 ```
