@@ -34,7 +34,7 @@ These checks are done once, before the first flight of a Duckiedrone. Every setu
 
 - The Flight Controller runs the PX4 firmware: [](dd24-fc-init).
 
-- The Duckiedrone parameter file is loaded on the Flight Controller: [](dd24-b-fc-config).
+- The firmware version is checked in QGroundControl: [](dd24-b-fc-config-check).
 
 - The gyroscope, accelerometer, and level horizon are calibrated: [](dd24-sensor-calibration).
 
@@ -231,6 +231,12 @@ The Dashboard is not signed in, so the Duckiedrone ignores the command. Reload t
 The Duckiedrone disarms on its own after arming.
 ---
 PX4 automatically disarms a Duckiedrone that sits idle on the ground and has not taken off about 10 seconds after arming. This is a safety feature, not a fault. Arm again when ready to take off.
+```
+
+```{trouble}
+The Dashboard shows **Disarming failed** after a landing.
+---
+PX4 has not detected the landing yet. On the floor, the bottom Time-of-Flight sensor is too close to measure the height, so this can take a few seconds. Keep the throttle at `0`, wait a few seconds, and disarm again. If the Duckiedrone stands on the floor and still does not disarm, click **KILL**.
 ```
 
 ```{trouble}
