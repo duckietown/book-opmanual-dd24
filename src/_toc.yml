@@ -43,6 +43,7 @@ parts:
             - file: 30-duckiedrone-setup-and-config/42-flight-controller-configuration
           - file: 30-duckiedrone-setup-and-config/50-sensor-calibrations
           - file: 30-duckiedrone-setup-and-config/60-motors-configuration
+          - file: 30-duckiedrone-setup-and-config/70-camera-calibration
 
       #    - file: datasheets/index #still has old dd21 files and pics are awfully rendered
 
